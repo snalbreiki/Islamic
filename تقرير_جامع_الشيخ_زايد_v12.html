@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مسار الجمال – رحلة في جامع الشيخ زايد الكبير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+/* ════════════════════════════════════════════════
+   ROOT & RESET
+════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --w:#FAFAF8;--cream:#F5F0E8;--cream2:#EDE8DE;
+  --gold:#C9A84C;--gold-lt:#E8D5A3;--gold-dk:#8B6914;--gold-glow:rgba(201,168,76,.35);
+  --blue:#5B8FA8;--blue-lt:#C8DDE8;--blue-dk:#2C5F7A;
+  --dark:#1A1510;--dark2:#2A2018;
+  --text:#2A2520;--muted:#6B6057;
+  --border:rgba(201,168,76,.22);
+  --fh:'Amiri',serif;--fb:'Cairo',sans-serif;
+  --gap:clamp(60px,9vw,110px);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--w);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── Progress bar ───────────────────────────── */
+#progress-bar{
+  position:fixed;top:0;right:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--gold-dk),var(--gold),var(--gold-lt));
+  transform-origin:left;transform:scaleX(0);
+  z-index:200;transition:transform .1s linear;
+}
+
+/* ── Loader ─────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;background:var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  z-index:999;transition:opacity .9s,visibility .9s;
+}
+#loader.gone{opacity:0;visibility:hidden}
+.ld-ring{
+  width:68px;height:68px;
+  border:2px solid rgba(201,168,76,.15);
+  border-top-color:var(--gold);
+  border-radius:50%;animation:spin 1s linear infinite;
+  margin:0 auto 18px;
+}
+.ld-txt{color:var(--gold);font-family:var(--fh);font-size:1rem;letter-spacing:.06em;text-align:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Nav ────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;inset-inline:0;z-index:100;
+  padding:18px clamp(16px,5vw,56px);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s,padding .3s,box-shadow .4s;
+}
+#nav.on{
+  background:rgba(250,250,248,.96);
+  backdrop-filter:blur(14px);
+  padding:11px clamp(16px,5vw,56px);
+  box-shadow:0 2px 28px rgba(0,0,0,.07);
+}
+.nav-logo{font-family:var(--fh);color:var(--gold);text-decoration:none;font-size:1.1rem}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{
+  color:#fff;font-size:.78rem;font-weight:700;
+  text-decoration:none;letter-spacing:.07em;
+  transition:color .2s;position:relative;
+}
+#nav.on .nav-links a{color:var(--text)}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;right:0;left:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* ── Hero ───────────────────────────────────── */
+#hero{
+  position:relative;height:100vh;min-height:640px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--dark);
+}
+/*
+  ╔══════════════════════════════════════════════════╗
+  ║  IMAGE SLOT #1 — HERO                            ║
+  ║  Add to .hero-bg:                                ║
+  ║    background-image: url('hero.jpg');            ║
+  ║  Best: wide cinematic shot of mosque at dusk     ║
+  ╚══════════════════════════════════════════════════╝
+*/
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(175deg,#1a1208 0%,#2c2010 45%,#0d1a24 100%);
+  background-size:cover;background-position:center;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(10,8,5,.3) 0%,rgba(10,8,5,.7) 100%);
+}
+/* Islamic geometric overlay */
+.hero-geo{
+  position:absolute;inset:0;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='1'%3E%3Cpath d='M40 0l10 20H30zm0 80L30 60h20zm-40-40L20 30v20zm80 0L60 50V30zM40 20l10 10-10 10-10-10zm0 40l10-10-10-10-10 10zM20 40l10-10 10 10-10 10zm40 0l-10 10-10-10 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;padding:0 24px;
+}
+.hero-badge{
+  display:inline-block;border:1px solid var(--gold);color:var(--gold-lt);
+  font-size:.7rem;letter-spacing:.2em;padding:6px 22px;
+  border-radius:40px;margin-bottom:28px;
+  animation:fadeUp 1.2s .1s both;
+}
+.hero-title{
+  font-family:var(--fh);font-size:clamp(2.2rem,6vw,4.4rem);
+  color:#fff;line-height:1.22;margin-bottom:18px;
+  animation:fadeUp 1.2s .25s both;
+}
+.hero-title em{color:var(--gold);font-style:normal}
+.hero-sub{
+  font-size:clamp(.88rem,1.7vw,1.05rem);color:rgba(255,255,255,.68);
+  max-width:580px;margin:0 auto 40px;line-height:1.9;font-weight:300;
+  animation:fadeUp 1.2s .4s both;
+}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  color:#fff;padding:14px 38px;border-radius:50px;
+  font-size:.88rem;font-weight:700;letter-spacing:.09em;
+  text-decoration:none;cursor:pointer;border:none;
+  animation:fadeUp 1.2s .55s both;
+  transition:transform .25s,box-shadow .25s;
+  box-shadow:0 8px 28px var(--gold-glow);
+}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 16px 40px var(--gold-glow)}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  color:rgba(255,255,255,.4);font-size:.7rem;letter-spacing:.1em;
+  animation:bounce 2.2s infinite;
+}
+.hero-scroll .arr{width:18px;height:18px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(9px)}}
+
+/* ── Sections wrapper ───────────────────────── */
+.sec{padding:var(--gap) clamp(16px,6vw,80px);max-width:1200px;margin:0 auto}
+.sec-dark{background:var(--dark);color:#fff}
+.sec-cream{background:var(--cream)}
+.sec-cream2{background:var(--cream2)}
+.sec-full-w{max-width:100%!important;padding-inline:0}
+
+.label{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold);font-size:.7rem;letter-spacing:.22em;font-weight:700;
+  margin-bottom:12px;
+}
+.label::before{content:'';display:block;width:26px;height:1px;background:var(--gold)}
+h2.sh{font-family:var(--fh);font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.28;margin-bottom:14px}
+.sub-p{color:var(--muted);font-size:.95rem;line-height:1.95;max-width:700px}
+.gline{width:46px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:16px 0 38px}
+.or-div{text-align:center;color:var(--gold);font-size:1.1rem;letter-spacing:.5em;opacity:.4;padding:8px 0}
+
+/* ── Fade-in observer ───────────────────────── */
+.fi{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.fi.vis{opacity:1;transform:none}
+.fi.d1{transition-delay:.1s}.fi.d2{transition-delay:.2s}.fi.d3{transition-delay:.3s}.fi.d4{transition-delay:.4s}
+
+/* ════════════════════════════════════════════════
+   INTRO
+════════════════════════════════════════════════ */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.intro-text p{font-size:.95rem;line-height:2;color:var(--muted);margin-bottom:16px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.stat{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:12px;padding:18px 14px;text-align:center;
+  transition:border-color .3s,transform .3s;
+}
+.stat:hover{border-color:var(--gold);transform:translateY(-3px)}
+.stat b{display:block;font-family:var(--fh);font-size:1.55rem;color:var(--gold);margin-bottom:3px}
+.stat span{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.04em;line-height:1.4}
+/*
+  ╔══════════════════════════════════════════════════╗
+  ║  IMAGE SLOT #2 — INTRO SIDE                      ║
+  ║  .intro-img → add background-image:url('...')   ║
+  ║  Best: golden-hour exterior or aerial view       ║
+  ╚══════════════════════════════════════════════════╝
+*/
+.intro-img{
+  border-radius:18px;overflow:hidden;height:440px;
+  background:linear-gradient(135deg,#1a1208,#0d1a24);
+  box-shadow:0 28px 80px rgba(0,0,0,.14);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.intro-img-lbl{color:rgba(201,168,76,.3);font-family:var(--fh);font-size:.95rem}
+.intro-img-tag{
+  position:absolute;bottom:18px;right:18px;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);
+  color:var(--gold-lt);font-size:.68rem;padding:5px 14px;border-radius:20px;
+}
+@media(max-width:860px){
+  .intro-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+
+/* ════════════════════════════════════════════════
+   MAP
+════════════════════════════════════════════════ */
+#map-el{
+  height:500px;border-radius:16px;overflow:hidden;
+  box-shadow:0 16px 56px rgba(0,0,0,.12);
+  border:1px solid var(--border);margin-top:30px;
+}
+.leaflet-popup-content-wrapper{border-radius:12px!important;font-family:var(--fb)!important;direction:rtl}
+.pu{max-width:250px;padding:2px}
+.pu-img{
+  width:100%;height:130px;object-fit:cover;border-radius:8px;
+  margin-bottom:10px;background:linear-gradient(135deg,#1a1208,#0d1a24);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(201,168,76,.35);font-size:.76rem;
+}
+.pu-title{font-family:var(--fh);font-size:1rem;color:var(--gold-dk);margin-bottom:5px}
+.pu-desc{font-size:.79rem;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.pu-learn{font-size:.77rem;background:var(--cream);padding:8px 10px;border-radius:7px;border-right:3px solid var(--gold);margin-bottom:6px}
+.pu-learn strong{display:block;color:var(--gold-dk);font-size:.7rem;margin-bottom:2px}
+.pu-ref{font-size:.75px;color:var(--muted);font-style:italic;padding-top:5px;border-top:1px solid var(--border);font-size:.75rem;line-height:1.6}
+
+/* ════════════════════════════════════════════════
+   TIMELINE / STATIONS
+════════════════════════════════════════════════ */
+.timeline{position:relative;padding-right:52px}
+.timeline::before{
+  content:'';position:absolute;top:0;bottom:0;right:20px;
+  width:2px;background:linear-gradient(to bottom,var(--gold),var(--blue-lt),var(--gold));
+}
+.sc{
+  position:relative;margin-bottom:56px;
+  border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;
+  box-shadow:0 4px 22px rgba(0,0,0,.055);
+  background:var(--w);
+  transition:transform .3s,box-shadow .3s;
+}
+.sc:hover{transform:translateY(-5px);box-shadow:0 14px 50px rgba(0,0,0,.1)}
+.sc:nth-child(even){grid-template-columns:1.15fr 1fr}
+.sc:nth-child(even) .sc-img{order:2}
+.sc:nth-child(even) .sc-body{order:1}
+.sc::before{
+  content:'';position:absolute;top:26px;right:-41px;
+  width:16px;height:16px;background:var(--gold);
+  border:3px solid var(--w);border-radius:50%;
+  box-shadow:0 0 0 3px var(--gold);z-index:2;
+}
+/*
+  ╔══════════════════════════════════════════════════╗
+  ║  IMAGE SLOTS #3–#10 — STATION CARDS             ║
+  ║  .sc-img → add background-image:url('...')      ║
+  ║  See imgAlt in JS tripStops array for guidance   ║
+  ╚══════════════════════════════════════════════════╝
+*/
+.sc-img{
+  min-height:270px;
+  background:linear-gradient(135deg,#1a1208,#0d1a24);
+  position:relative;display:flex;align-items:flex-end;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.sc-img-ph{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(201,168,76,.25);font-family:var(--fh);font-size:.88rem;padding:20px;text-align:center;
+}
+.sc-num{
+  position:absolute;top:14px;right:14px;
+  width:36px;height:36px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-family:var(--fh);font-size:.9rem;font-weight:700;
+}
+.sc-body{padding:28px 30px}
+.sc-tag{
+  display:inline-block;font-size:.66rem;letter-spacing:.13em;font-weight:700;
+  color:var(--gold);background:rgba(201,168,76,.1);
+  padding:3px 12px;border-radius:20px;margin-bottom:9px;
+}
+.sc-title{font-family:var(--fh);font-size:1.3rem;color:var(--text);margin-bottom:10px;line-height:1.4}
+.sc-desc{font-size:.86rem;color:var(--muted);line-height:1.88;margin-bottom:14px}
+.sc-block{background:var(--cream);border-radius:10px;padding:13px 15px;margin-bottom:12px}
+.sc-block-lbl{font-size:.66rem;letter-spacing:.1em;font-weight:700;margin-bottom:5px}
+.sc-block-lbl.arch{color:var(--blue)}
+.sc-block-lbl.eng{color:#4a8a5a}
+.sc-block-lbl.cult{color:#8a5a4a}
+.sc-block p{font-size:.83rem;color:var(--text);line-height:1.8}
+.sc-ref{
+  border-right:3px solid var(--gold);padding-right:12px;
+  font-size:.82rem;color:var(--muted);font-style:italic;line-height:1.78;
+}
+@media(max-width:860px){
+  .timeline{padding-right:0}.timeline::before{display:none}
+  .sc,.sc:nth-child(even){grid-template-columns:1fr}
+  .sc:nth-child(even) .sc-img,.sc:nth-child(even) .sc-body{order:unset}
+  .sc::before{display:none}
+}
+
+/* ════════════════════════════════════════════════
+   SLIDER COMPARISON — Reflective vs Non-reflective
+════════════════════════════════════════════════ */
+#slider-sec{background:var(--dark);padding:var(--gap) clamp(16px,6vw,80px)}
+#slider-sec .label{color:rgba(201,168,76,.8)}
+#slider-sec h2.sh{color:#fff}
+#slider-sec .sub-p{color:rgba(255,255,255,.58);max-width:660px}
+#slider-sec .gline{background:linear-gradient(90deg,var(--gold),transparent)}
+
+.slider-outer{max-width:860px;margin:40px auto 0;position:relative}
+
+/* Info cards above slider */
+.slider-info-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;
+}
+.sinfo{
+  background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.2);
+  border-radius:12px;padding:18px 20px;
+}
+.sinfo-title{font-size:.72rem;letter-spacing:.13em;font-weight:700;margin-bottom:8px}
+.sinfo-title.bad{color:#E07070}.sinfo-title.good{color:#70C070}
+.sinfo p{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.8}
+.sinfo ul{list-style:none;margin-top:6px}
+.sinfo li{font-size:.8rem;color:rgba(255,255,255,.6);padding:3px 0;display:flex;gap:7px;line-height:1.6}
+.sinfo li::before{content:'•';color:var(--gold);flex-shrink:0}
+
+/* The compare widget */
+.compare-wrap{
+  position:relative;border-radius:16px;overflow:hidden;
+  height:420px;cursor:col-resize;user-select:none;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  border:1px solid rgba(201,168,76,.2);
+}
+/*
+  ╔══════════════════════════════════════════════════╗
+  ║  IMAGE SLOTS #11 & #12 — SLIDER COMPARISON       ║
+  ║  .cmp-before → background-image: url('big_slab_marble.jpg')  ║
+  ║  .cmp-after  → background-image: url('mosaic_floor.jpg')     ║
+  ║  Before = large slab marble (high glare/reflective)          ║
+  ║  After  = small mosaic pieces (low glare/non-reflective)     ║
+  ╚══════════════════════════════════════════════════╝
+*/
+.cmp-before,.cmp-after{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+}
+.cmp-before{
+  background-color:#8a7a6a;
+  background-image:
+    /* Simulates large polished marble slab — shiny / glare */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.0) 0px,
+      rgba(255,255,255,.0) 48px,
+      rgba(255,255,255,.18) 50px,
+      rgba(255,255,255,.0) 52px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.0) 0px,
+      rgba(255,255,255,.0) 48px,
+      rgba(255,255,255,.18) 50px,
+      rgba(255,255,255,.0) 52px
+    ),
+    linear-gradient(145deg,#b0a090 0%,#c8b8a0 30%,#f0e0c8 50%,#c8b8a0 70%,#b0a090 100%);
+}
+.cmp-after{
+  /* Simulates small mosaic pieces — scattered light, no glare */
+  background-color:#a09080;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0px,rgba(255,255,255,.06) 3px,transparent 3px,transparent 8px),
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0px,rgba(255,255,255,.06) 3px,transparent 3px,transparent 8px),
+    linear-gradient(145deg,#9a8878 0%,#b09888 100%);
+}
+
+/* Glare overlay on the BEFORE side */
+.cmp-before::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 45%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.0) 90%);
+  pointer-events:none;
+}
+
+/* clip the AFTER to left of divider */
+.cmp-after{clip-path:inset(0 50% 0 0);transition:none}
+
+/* Labels */
+.cmp-lbl{
+  position:absolute;top:16px;
+  background:rgba(0,0,0,.65);backdrop-filter:blur(6px);
+  color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;
+  padding:5px 14px;border-radius:20px;pointer-events:none;z-index:4;
+}
+.cmp-lbl.right-lbl{right:16px;color:#ffb0b0}
+.cmp-lbl.left-lbl{left:16px;color:#b0ffb0}
+
+/* Divider handle */
+.cmp-divider{
+  position:absolute;top:0;bottom:0;left:50%;
+  width:3px;background:var(--gold);
+  transform:translateX(-50%);z-index:5;pointer-events:none;
+}
+.cmp-handle{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:44px;height:44px;background:var(--gold);
+  border-radius:50%;border:3px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+  font-size:.85rem;color:#fff;font-weight:700;pointer-events:none;
+}
+.cmp-arrow{font-size:.9rem}
+
+/* Tech notes below slider */
+.slider-tech{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:22px;
+}
+.stech{
+  background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.15);
+  border-radius:10px;padding:16px;
+}
+.stech-num{font-family:var(--fh);font-size:1.5rem;color:var(--gold);margin-bottom:4px}
+.stech-lbl{font-size:.72rem;color:rgba(255,255,255,.5);line-height:1.6}
+
+@media(max-width:700px){
+  .slider-info-row{grid-template-columns:1fr}
+  .slider-tech{grid-template-columns:1fr 1fr}
+  .compare-wrap{height:280px}
+}
+
+/* ════════════════════════════════════════════════
+   HOTSPOT
+════════════════════════════════════════════════ */
+#hotspot-sec{background:var(--dark2);padding:var(--gap) clamp(16px,6vw,80px)}
+#hotspot-sec .label{color:rgba(201,168,76,.8)}
+#hotspot-sec h2.sh{color:#fff}
+#hotspot-sec .sub-p{color:rgba(255,255,255,.55)}
+#hotspot-sec .gline{background:linear-gradient(90deg,var(--gold),transparent)}
+.hs-wrap{max-width:920px;margin:38px auto 0;position:relative}
+/*
+  ╔══════════════════════════════════════════════════╗
+  ║  IMAGE SLOT #13 — HOTSPOT PANORAMA               ║
+  ║  .hs-img → background-image: url('panorama.jpg') ║
+  ║  Best: wide eye-level courtyard or main hall     ║
+  ╚══════════════════════════════════════════════════╝
+*/
+.hs-img{
+  width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,#1a1208 0%,#142030 60%,#0a0a0a 100%);
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  border:1px solid rgba(201,168,76,.15);
+}
+.hs-ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  color:rgba(201,168,76,.3);font-family:var(--fh);
+}
+.hs-ph span{font-size:.78rem;opacity:.7}
+.hs-dot{
+  position:absolute;width:38px;height:38px;
+  cursor:pointer;transform:translate(50%,-50%);z-index:10;
+}
+.hs-dot-c{
+  width:16px;height:16px;background:var(--gold);
+  border-radius:50%;border:2px solid #fff;
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  transition:transform .2s;
+}
+.hs-dot::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(201,168,76,.3);border-radius:50%;
+  animation:pulse 2.1s infinite;
+}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.hs-dot:hover .hs-dot-c{transform:translate(-50%,-50%) scale(1.35)}
+.hs-tip{
+  position:absolute;
+  background:rgba(15,12,8,.96);backdrop-filter:blur(12px);
+  border:1px solid var(--gold);border-radius:12px;
+  padding:16px;width:230px;
+  opacity:0;transform:translateY(8px) scale(.97);
+  transition:opacity .25s,transform .25s;
+  z-index:20;pointer-events:none;
+}
+.hs-tip.on{opacity:1;transform:none;pointer-events:auto}
+.hs-tip-title{font-family:var(--fh);color:var(--gold);font-size:.92rem;margin-bottom:5px}
+.hs-tip-desc{font-size:.77rem;color:rgba(255,255,255,.72);line-height:1.68;margin-bottom:7px}
+.hs-tip-note{font-size:.73rem;color:var(--gold-lt);border-top:1px solid rgba(201,168,76,.18);padding-top:7px;font-style:italic;line-height:1.6}
+.hs-close{position:absolute;top:7px;left:9px;color:rgba(255,255,255,.35);cursor:pointer;font-size:.75rem;background:none;border:none;transition:color .2s}
+.hs-close:hover{color:var(--gold)}
+.hs-hint{text-align:center;color:rgba(255,255,255,.25);font-size:.72rem;margin-top:14px;letter-spacing:.07em}
+
+/* ════════════════════════════════════════════════
+   ANALYSIS
+════════════════════════════════════════════════ */
+.analysis-hero{
+  background:linear-gradient(135deg,var(--dark) 0%,#1e1810 100%);
+  border:1px solid var(--gold-dk);border-radius:20px;
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  padding:38px;margin-bottom:28px;
+}
+/*
+  IMAGE SLOT #14 — ANALYSIS FEATURED
+  .an-feat-img → background-image: url('mosaic_detail.jpg')
+  Best: close-up of arabesque panel or mosaic
+*/
+.an-feat-img{
+  aspect-ratio:4/3;border-radius:12px;
+  background:linear-gradient(135deg,#2c2010,#1a2030);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(201,168,76,.25);font-family:var(--fh);font-size:.85rem;
+}
+.an-feat-txt h3{font-family:var(--fh);color:var(--gold);font-size:1.4rem;margin-bottom:14px}
+.an-feat-txt p{font-size:.88rem;color:rgba(255,255,255,.68);line-height:1.9;margin-bottom:12px}
+
+.analysis-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.ac{
+  background:var(--w);border:1px solid var(--border);
+  border-radius:16px;padding:28px;
+  position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.ac:hover{transform:translateY(-4px);box-shadow:0 10px 38px rgba(0,0,0,.08)}
+.ac::before{content:'';position:absolute;top:0;right:0;width:70px;height:70px;background:radial-gradient(circle at top right,rgba(201,168,76,.1),transparent 70%)}
+.ac-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold-dk));border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px;box-shadow:0 4px 12px var(--gold-glow)}
+.ac h3{font-family:var(--fh);font-size:1.05rem;color:var(--text);margin-bottom:12px}
+.ac p{font-size:.83rem;color:var(--muted);line-height:1.85;margin-bottom:10px}
+.ac ul{list-style:none}
+.ac li{font-size:.82rem;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:7px;align-items:flex-start;line-height:1.65}
+.ac li:last-child{border-bottom:none}
+.ac li::before{content:'◈';color:var(--gold);font-size:.58rem;margin-top:5px;flex-shrink:0}
+.ac.wide{grid-column:1/-1}
+.ac.wide-2{grid-column:span 2}
+@media(max-width:900px){.analysis-grid{grid-template-columns:1fr 1fr}.analysis-hero{grid-template-columns:1fr}.ac.wide-2{grid-column:span 1}}
+@media(max-width:600px){.analysis-grid{grid-template-columns:1fr}}
+
+/* ════════════════════════════════════════════════
+   WHAT I GAINED
+════════════════════════════════════════════════ */
+.gains-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gain{
+  text-align:center;padding:32px 20px;
+  border:1px solid var(--border);border-radius:16px;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.gain:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 30px rgba(201,168,76,.14)}
+.gain::after{
+  content:'';position:absolute;bottom:0;right:0;left:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .3s;
+}
+.gain:hover::after{transform:scaleX(1)}
+.gain-icon{font-size:1.9rem;margin-bottom:14px}
+.gain h3{font-family:var(--fh);font-size:1rem;margin-bottom:10px}
+.gain p{font-size:.82rem;color:var(--muted);line-height:1.82}
+@media(max-width:860px){.gains-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.gains-grid{grid-template-columns:1fr}}
+
+/* ════════════════════════════════════════════════
+   MASONRY GALLERY
+════════════════════════════════════════════════ */
+.masonry-grid{
+  columns: 4;
+  column-gap: 10px;
+  margin-top: 28px;
+}
+.masonry-item{
+  break-inside: avoid;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  background: var(--dark2);
+}
+.masonry-item img{
+  width: 100%;
+  display: block;
+  transition: transform .35s ease;
+}
+.masonry-item:hover img{ transform: scale(1.04); }
+.masonry-item-ph{
+  /* shown when image not loaded yet */
+  min-height: 120px;
+  background: linear-gradient(135deg,#1a1208,#0d1a24);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(201,168,76,.2); font-family: var(--fh); font-size: .75rem;
+}
+@media(max-width:900px){ .masonry-grid{ columns:3; } }
+@media(max-width:600px){ .masonry-grid{ columns:2; } }
+@media(max-width:380px){ .masonry-grid{ columns:1; } }
+
+.gallery-more-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:12px 36px;border-radius:50px;
+  font-size:.85rem;font-weight:700;font-family:var(--fb);
+  cursor:pointer;letter-spacing:.07em;
+  transition:background .25s,color .25s,transform .25s;
+}
+.gallery-more-btn:hover{
+  background:var(--gold);color:#fff;
+  transform:translateY(-2px);
+}
+.gallery-more-btn:disabled{
+  opacity:.35;cursor:default;transform:none;
+}
+
+/* Lightbox */
+#lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.94);
+  z-index:500;display:none;align-items:center;justify-content:center;
+}
+#lightbox.open{display:flex}
+.lb-inner{
+  position:relative;max-width:92vw;max-height:92vh;
+  display:flex;align-items:center;
+}
+#lb-img{
+  max-width:88vw;max-height:88vh;
+  border-radius:10px;object-fit:contain;
+  border:1px solid rgba(201,168,76,.2);
+  display:block;
+}
+.lb-close{
+  position:absolute;top:-14px;right:-14px;
+  width:34px;height:34px;background:var(--gold);
+  border:none;border-radius:50%;color:#fff;
+  cursor:pointer;font-size:1rem;z-index:10;
+}
+.lb-prev,.lb-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
+  border:1px solid rgba(201,168,76,.3);color:var(--gold);
+  width:40px;height:40px;border-radius:50%;
+  font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;z-index:10;
+}
+.lb-prev:hover,.lb-next:hover{background:rgba(201,168,76,.2)}
+.lb-prev{right:calc(100% + 10px)}
+.lb-next{left:calc(100% + 10px)}
+
+/* station 10 — dual image layout */
+.sc.sc-dual { grid-template-columns: 1fr 1fr 1.4fr; }
+.sc.sc-dual .sc-img { min-height: 320px; }
+.sc.sc-dual .sc-body { grid-column: 3; }
+@media(max-width:860px){
+  .sc.sc-dual { grid-template-columns: 1fr; }
+  .sc.sc-dual .sc-body { grid-column: 1; }
+}
+
+/* ════════════════════════════════════════════════
+   PHOTO MAP
+════════════════════════════════════════════════ */
+.map-photo-wrap{
+  position:relative;margin-top:30px;
+}
+.map-photo-img{
+  width:100%;aspect-ratio:16/9;
+  border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,#1a1208,#0d1a24);
+  position:relative;
+  box-shadow:0 16px 56px rgba(0,0,0,.12);
+  border:1px solid var(--border);
+  background-size:cover;background-position:center;
+}
+.map-photo-ph{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  color:rgba(201,168,76,.3);font-family:var(--fh);font-size:.95rem;
+}
+/* numbered pins */
+.map-pin{
+  position:absolute;
+  width:32px;height:32px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  border-radius:50%;border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:.72rem;font-weight:700;font-family:var(--fh);
+  cursor:pointer;transform:translate(-50%,-50%);
+  box-shadow:0 3px 12px rgba(201,168,76,.5);
+  transition:transform .2s,box-shadow .2s;
+  z-index:10;
+}
+.map-pin::after{
+  content:'';position:absolute;inset:-4px;
+  border-radius:50%;border:2px solid rgba(201,168,76,.4);
+  animation:pulse 2s infinite;
+}
+.map-pin:hover{transform:translate(-50%,-50%) scale(1.2);box-shadow:0 5px 18px rgba(201,168,76,.7)}
+/* popup */
+.map-popup{
+  position:absolute;
+  background:rgba(20,16,12,.96);backdrop-filter:blur(14px);
+  border:1px solid var(--gold);border-radius:14px;
+  padding:18px 20px;width:250px;
+  opacity:0;pointer-events:none;
+  transform:translateY(8px) scale(.97);
+  transition:opacity .25s,transform .25s;
+  z-index:20;top:20px;right:20px;
+}
+.map-popup.on{opacity:1;pointer-events:auto;transform:none}
+.map-popup-close{
+  position:absolute;top:8px;left:10px;
+  background:none;border:none;color:rgba(255,255,255,.4);
+  cursor:pointer;font-size:.75rem;transition:color .2s;
+}
+.map-popup-close:hover{color:var(--gold)}
+.map-popup-num{
+  width:26px;height:26px;background:var(--gold);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:.72rem;font-weight:700;font-family:var(--fh);
+  margin-bottom:8px;
+}
+.map-popup-title{font-family:var(--fh);color:var(--gold);font-size:.95rem;margin-bottom:7px}
+.map-popup-desc{font-size:.78rem;color:rgba(255,255,255,.68);line-height:1.7;margin-bottom:8px}
+.map-popup-learn{
+  font-size:.75rem;color:var(--gold-lt);
+  border-top:1px solid rgba(201,168,76,.2);
+  padding-top:8px;font-style:italic;line-height:1.65;
+}
+
+/* ════════════════════════════════════════════════
+   DR QUESTIONS SECTION
+════════════════════════════════════════════════ */
+#questions-sec{background:var(--w);padding:var(--gap) clamp(16px,6vw,80px)}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.q-card{
+  border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;background:var(--w);
+  box-shadow:0 4px 24px rgba(0,0,0,.055);
+  transition:transform .3s,box-shadow .3s;
+}
+.q-card:hover{transform:translateY(-4px);box-shadow:0 12px 44px rgba(0,0,0,.1)}
+.q-card.full{grid-column:1/-1}
+/* Photo slot inside each card */
+.q-photo{
+  width:100%;height:220px;
+  background:linear-gradient(135deg,#1a1208,#0d1a24);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background-size:cover;background-position:center;
+}
+.q-card.full .q-photo{height:280px}
+.q-photo-label{
+  color:rgba(201,168,76,.3);font-family:var(--fh);
+  font-size:.82rem;text-align:center;padding:16px;
+  position:absolute;
+}
+.q-photo-badge{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(0,0,0,.65);backdrop-filter:blur(6px);
+  color:var(--gold-lt);font-size:.65rem;
+  padding:4px 12px;border-radius:20px;
+}
+.q-body{padding:26px 28px}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  border-radius:50%;color:#fff;font-size:.78rem;font-weight:700;
+  font-family:var(--fh);margin-bottom:12px;
+  box-shadow:0 4px 12px var(--gold-glow);
+}
+.q-title{font-family:var(--fh);font-size:1.15rem;color:var(--text);margin-bottom:12px;line-height:1.35}
+.q-body p{font-size:.87rem;color:var(--muted);line-height:1.92;margin-bottom:10px}
+.q-body p:last-child{margin-bottom:0}
+.q-block{
+  background:var(--cream);border-radius:10px;
+  padding:13px 15px;margin-top:14px;
+  border-right:3px solid var(--gold);
+}
+.q-block-lbl{font-size:.65rem;letter-spacing:.12em;font-weight:700;color:var(--gold-dk);margin-bottom:5px}
+.q-block p{font-size:.83rem;color:var(--text);line-height:1.82;margin:0}
+/* comparison table inside mosque vs church card */
+.cmp-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.82rem}
+.cmp-table th{
+  background:var(--cream2);color:var(--text);
+  padding:8px 12px;font-weight:700;font-size:.72rem;
+  letter-spacing:.05em;text-align:right;
+}
+.cmp-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--muted);line-height:1.7;text-align:right}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table td:first-child{color:var(--text);font-weight:600}
+.cmp-table .mosque{color:var(--blue-dk)}
+.cmp-table .church{color:#7a4a3a}
+@media(max-width:860px){.q-grid{grid-template-columns:1fr}.q-card.full{grid-column:1}}
+
+/* ════════════════════════════════════════════════
+   CONCLUSION
+════════════════════════════════════════════════ */
+#conc-sec{background:var(--dark);padding:var(--gap) clamp(16px,6vw,80px)}
+#conc-sec .label{color:rgba(201,168,76,.8)}
+#conc-sec h2.sh{color:#fff}
+#conc-sec .gline{background:linear-gradient(90deg,var(--gold),transparent)}
+.conc-body{max-width:780px;margin:0 auto;text-align:center}
+.conc-q{
+  font-family:var(--fh);font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:var(--gold-lt);line-height:1.75;margin:20px 0 36px;
+}
+.conc-q::before,.conc-q::after{content:'"';font-size:2.8rem;color:var(--gold);opacity:.3;line-height:0;vertical-align:-.38em}
+.conc-p{font-size:.92rem;color:rgba(255,255,255,.6);line-height:2;margin-bottom:18px}
+
+/* Personal note */
+.pnote{
+  margin-top:56px;background:rgba(201,168,76,.07);
+  border:1px solid rgba(201,168,76,.22);border-radius:16px;
+  padding:34px;text-align:right;
+}
+.pnote-lbl{font-size:.68rem;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:12px}
+.pnote-txt{font-size:.9rem;color:rgba(255,255,255,.78);line-height:2;margin-bottom:18px}
+.pnote-name{font-family:var(--fh);font-size:1.3rem;color:var(--gold);text-align:left}
+
+/* Footer */
+footer{background:#0c0a07;padding:26px 40px;text-align:center;color:rgba(255,255,255,.18);font-size:.73rem;letter-spacing:.09em;border-top:1px solid rgba(201,168,76,.08)}
+footer span{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div>
+    <div class="ld-ring"></div>
+    <div class="ld-txt">تقرير الرحلة العلمية · سعيد البريكي<br/><span style="font-size:.72rem;opacity:.6;letter-spacing:.12em">جامع الشيخ زايد الكبير</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">✦  تقرير الرحلة العلمية · سعيد البريكي</a>
+  <ul class="nav-links">
+    <li><a href="#intro">المقدمة</a></li>
+    <li><a href="#map-sec">الخريطة</a></li>
+    <li><a href="#stations-sec">المحطات</a></li>
+    <li><a href="#slider-sec">المستكشف التفاعلي</a></li>
+    <li><a href="#analysis-sec">التحليل</a></li>
+    <li><a href="#questions-sec">أسئلة الدكتور</a></li>
+    <li><a href="#gains-sec">المكتسبات</a></li>
+    <li><a href="#conc-sec">الخاتمة</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-geo"></div>
+  <div class="hero-content">
+    <span class="hero-badge">تقرير الرحلة العلمية · سعيد البريكي</span>
+    <h1 class="hero-title">رحلة في<br/><em>جامع الشيخ زايد الكبير</em></h1>
+    <p class="hero-sub">استكشاف فكري وهندسي وجمالي في أعظم صروح العمارة الإسلامية المعاصرة، حيث يلتقي الإيمان بالفن، والعلم بالروح.</p>
+    <a class="hero-btn" href="#intro">ابدأ الرحلة ↓</a>
+  </div>
+  <div class="hero-scroll"><span>تمرير</span><div class="arr"></div></div>
+</section>
+
+<!-- ══ INTRO ══ -->
+<section id="intro">
+<div class="sec">
+  <div class="intro-grid">
+    <div class="fi">
+      <span class="label">المقدمة</span>
+      <h2 class="sh">لمحة عن الرحلة وأهدافها</h2>
+      <div class="gline"></div>
+      <p>في إطار المساعي إلى تعميق الوعي الثقافي والجمالي والعلمي، جاءت هذه الرحلة العلمية إلى جامع الشيخ زايد الكبير في أبوظبي لتفتح آفاقاً رحبةً من التأمل والمعرفة. يُعدّ هذا الصرح أحد أبرز ما أنجزته الحضارة الإسلامية المعاصرة، إذ يجمع بين عمق الموروث الفني الإسلامي وأرقى التقنيات الحديثة.</p>
+      <p>هدفت الرحلة إلى استيعاب البُعد الفكري والجمالي والهندسي للجامع، من خلال دراسة أسلوبه المعماري الذي يمزج بين مدارس فنية متعددة: المغولية والأندلسية والفارسية والعثمانية والمملوكية، فضلاً عن التأمل في المواد المستخدمة ودلالاتها الثقافية والروحية والهندسية.</p>
+      <p>لم تكن هذه زيارةً سياحيةً عابرةً، بل رحلةٌ بحثيةٌ تربط المعارف الأكاديمية بالواقع المعيشي، وتحوّل المشاهدة البصرية إلى تحليل نقدي معمّق.</p>
+      <div class="stats-row">
+        <div class="stat fi d1"><b>555,000</b><span>م² المساحة الكلية مع المرافق</span></div>
+        <div class="stat fi d2"><b>400,000</b><span>م² مساحة الجامع</span></div>
+        <div class="stat fi d1"><b>17,400</b><span>م² مساحة الصحن</span></div>
+        <div class="stat fi d2"><b>5,700</b><span>م² القاعة الرئيسية</span></div>
+        <div class="stat fi d1"><b>96</b><span>قبة معمارية</span></div>
+        <div class="stat fi d2"><b>4</b><span>مآذن بارتفاع 107م</span></div>
+        <div class="stat fi d1"><b>55,000</b><span>مصلٍّ (الطاقة الرسمية)</span></div>
+        <div class="stat fi d2"><b>77,000</b><span>أعلى حضور في رمضان</span></div>
+      </div>
+    </div>
+    <div class="intro-img fi d2">
+      <!-- IMAGE SLOT #2: wide exterior shot, golden hour preferred -->
+      <span class="intro-img-lbl">صورة الجامع من الخارج</span>
+      <span class="intro-img-tag">أبوظبي · الإمارات العربية المتحدة</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="or-div">❧ ✦ ❧</div>
+
+<!-- ══ MAP ══ -->
+<section id="map-sec" class="sec-cream">
+<div class="sec">
+  <div class="fi">
+    <span class="label">خريطة الجامع</span>
+    <h2 class="sh">محطات الرحلة</h2>
+    <div class="gline"></div>
+    <p class="sub-p">انقر على الأرقام لاستعراض تفاصيل كل محطة من محطات الزيارة.</p>
+  </div>
+
+  <!--
+    ══════════════════════════════════════════════
+    MAP PHOTO — how to set your image:
+    In the IMAGES config at top of script, set:
+      mapPhoto: 'your_map_image.jpg'
+    Best image: aerial view or official mosque map
+    ══════════════════════════════════════════════
+  -->
+  <div class="map-photo-wrap fi" id="map-photo-wrap">
+    <div class="map-photo-img" id="map-photo-img">
+      <div class="map-photo-ph">
+        <span>ضع صورة خريطة الجامع هنا</span>
+        <span style="font-size:.72rem;opacity:.6">اضبط mapPhoto في إعدادات الصور</span>
+      </div>
+      <!-- Numbered pins — positions set in JS mapPins array below -->
+    </div>
+
+    <!-- Popup -->
+    <div class="map-popup" id="map-popup">
+      <button class="map-popup-close" id="map-popup-close">✕</button>
+      <div class="map-popup-num" id="map-popup-num"></div>
+      <div class="map-popup-title" id="map-popup-title"></div>
+      <div class="map-popup-desc" id="map-popup-desc"></div>
+      <div class="map-popup-learn" id="map-popup-learn"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ STATIONS ══ -->
+<section id="stations-sec">
+<div class="sec">
+  <div class="fi">
+    <span class="label">محطات الرحلة</span>
+    <h2 class="sh">مسيرة الاكتشاف </h2>
+    <div class="gline"></div>
+  </div>
+  <div class="timeline" id="tl" style="margin-top:56px"></div>
+</div>
+</section>
+
+<!-- ══ SLIDER COMPARISON ══ -->
+<section id="slider-sec">
+<div style="max-width:1100px;margin:0 auto;padding:0 clamp(16px,6vw,80px)">
+  <div class="fi">
+    <span class="label">المقارنة التفاعلية</span>
+    <h2 class="sh">الرخام الكبير مقابل الفسيفساء الصغيرة</h2>
+    <div class="gline"></div>
+    <p class="sub-p">اسحب المقسّم يميناً ويساراً لمقارنة تأثير قطع الرخام الكبيرة (انعكاس شديد يؤذي العين) مع الفسيفساء الصغيرة (تشتيت الضوء وحماية البصر) — هذا الاختيار الهندسي هو أحد أذكى قرارات تصميم الجامع.</p>
+  </div>
+
+  <div class="slider-info-row fi" style="margin-top:32px">
+    <div class="sinfo">
+      <div class="sinfo-title bad">⚠ رخام القطع الكبيرة — الجانب الأيمن</div>
+      <p>الرخام المصقول ذو القطع الكبيرة يعكس أشعة الشمس كالمرآة.</p>
+      <ul>
+        <li>يسبب إبهاراً ضوئياً شديداً يؤذي العين</li>
+        <li>يُنتج بقعة ضوء ساطعة مركّزة </li>
+        <li>يجعل السير في الصحن مزعجاً في أوقات الذروة الشمسية</li>
+        <li>انعكاسه يكون أكثر حدةً كلما كان السطح أملس وأكبر</li>
+      </ul>
+    </div>
+    <div class="sinfo">
+      <div class="sinfo-title good">✓ فسيفساء القطع الصغيرة — الجانب الأيسر</div>
+      <p>~20 مليون قطعة صغيرة تكسر الضوء وتشتّته في اتجاهات مختلفة.</p>
+      <ul>
+        <li>انعكاس منتشر لا يؤذي العين</li>
+        <li>كل قطعة صغيرة تعكس الضوء بزاوية مختلفة قليلاً</li>
+        <li>يمنح الصحن لمعاناً ناعماً دون وهج مزعج</li>
+        <li>الحجم الصغير للقطع هو قرار هندسي بصري مقصود</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="compare-wrap fi" id="cmp">
+    <div class="cmp-before"></div>
+    <div class="cmp-after" id="cmp-after"></div>
+    <span class="cmp-lbl right-lbl">رخام كبير · انعكاس شديد</span>
+    <span class="cmp-lbl left-lbl">فسيفساء صغيرة · انعكاس لطيف</span>
+    <div class="cmp-divider" id="cmp-div">
+      <div class="cmp-handle"><span class="cmp-arrow">◂ ▸</span></div>
+    </div>
+  </div>
+  <p class="hs-hint" style="margin-top:14px">← اسحب للمقارنة →</p>
+
+  <div class="slider-tech fi">
+    <div class="stech"><div class="stech-num">20م</div><div class="stech-lbl">مليون قطعة رخام صغيرة تكوّن الصحن الخارجي</div></div>
+    <div class="stech"><div class="stech-num">360°</div><div class="stech-lbl">اتجاه تشتيت الضوء عند كل مفصل بين القطع</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ══ HOTSPOT ══ -->
+<section id="hotspot-sec">
+<div style="max-width:1100px;margin:0 auto;padding:0 clamp(16px,6vw,80px)">
+  <div class="fi">
+    <span class="label">المستكشف التفاعلي</span>
+    <h2 class="sh">اكتشف التفاصيل الخفية</h2>
+    <div class="gline"></div>
+    <p class="sub-p">انقر على النقاط الذهبية المضيئة لاستكشاف تفاصيل معمارية وهندسية وفنية لا تُرى بالنظرة الأولى.</p>
+  </div>
+  <div class="hs-wrap fi">
+    <div class="hs-img" id="hs-img">
+      <div class="hs-ph"><span>صورة بانورامية للجامع أو الصحن الرئيسي</span><span>استبدل خلفية .hs-img بصورتك</span></div>
+      <!-- dots injected by JS -->
+    </div>
+    <p class="hs-hint">✦ انقر على النقاط الذهبية للاستكشاف</p>
+  </div>
+</div>
+</section>
+
+<!-- ══ ANALYSIS ══ -->
+<section id="analysis-sec" class="sec-cream">
+<div class="sec">
+  <div class="fi">
+    <span class="label">التحليل الفكري والجمالي والهندسي</span>
+    <h2 class="sh">قراءة شاملة في عمق الجامع</h2>
+    <div class="gline"></div>
+    <p class="sub-p">تحليل أكاديمي كامل لكل جانب من جوانب الجامع.</p>
+  </div>
+
+  <!-- Featured -->
+  <div class="analysis-hero fi">
+    <div class="an-feat-txt">
+      <h3>☾ مفهوم الجمال في الإسلام — الأساس الفلسفي</h3>
+      <p>الجمال في الإسلام قيمةٌ إلهيةٌ وغايةٌ يقصدها المسلم. الجمال الحقيقي هو ما: يؤدي إلى تعظيم الله — يعزز ويحقق الروحانية — يرفع الذائقة الجمالية لدى المؤمن فيرى به عظمة الله في كل شيء.</p>
+      <p>لا يتحقق الجمال الحقيقي إلا إذا ارتبط بالتقرب إلى الله. الفن هنا وسيلةٌ لتحقيق هذه الغاية، لا غايةٌ بذاتها. الفن الإسلامي رغم أنه كان في بداياته محدوداً، إلا أن القيم الشرعية والانفتاح على الحضارات المجاورة وتبادل الفنون معها أوجد ذائقةً فنيةً عاليةً ومميزةً تحترم معايير التشريع الإسلامي.</p>
+    </div>
+    <div class="an-feat-img"><!-- IMAGE SLOT #14: arabesque / mosaic detail --><span>صورة زخرفة أو فسيفساء</span></div>
+  </div>
+
+  <div class="analysis-grid">
+
+    <div class="ac fi">
+      <div class="ac-icon">🏛</div>
+      <h3>تنوع الطرز المعمارية</h3>
+      <p>الجامع ملتقى حضاراتٍ إسلامية متعددة في صرحٍ واحد:</p>
+      <ul>
+        <li>96 قبة: خارجها مغولي (كتاج محل)، داخلها مغربي أندلسي</li>
+        <li>4 مآذن 107م: قاعدة مربعة أندلسية/مغربية، وسط تركي عثماني، قمة "جوزة" مملوكية مصرية</li>
+        <li>الأقواس: مستوحاة من العمارة الأندلسية والمغربية والفارسية</li>
+        <li>الأعمدة المفرقة: الطراز التركي العثماني</li>
+        <li>القباب الداخلية: تصاميم مغربية وفارسية</li>
+        <li>الزخارف النباتية: تأثير المشرق الإسلامي</li>
+        <li>الأنماط الهندسية: تأثير المغرب الإسلامي</li>
+      </ul>
+    </div>
+
+    <div class="ac fi d1">
+      <div class="ac-icon">◇</div>
+      <h3>الرخام والهندسة الحرارية</h3>
+      <p>الرخام المقدوني (سيفيك) اختيارٌ هندسيٌّ مدروس:</p>
+      <ul>
+        <li>مساميةٌ عاليةٌ جداً تمتص الرطوبة ليلاً</li>
+        <li>الرطوبة المخزّنة تتبخر نهاراً فتبرّد السطح (تبريد تبخّري)</li>
+        <li>لا يسخن بسهولة رغم حرارة الصيف الشديدة في أبوظبي</li>
+        <li>فواصل التمدد: تُركت بلا تعبئة للسماح بالتمدد الحراري ومنع تكسّر الأطراف</li>
+        <li>قنوات تصريف المياه مخفية تحت الخطوط الموجودة في الصحن</li>
+        <li>10 أحواض مكسوة تعكس الأعمدة وتساعد في تبريد المحيط</li>
+      </ul>
+    </div>
+
+    <div class="ac fi d2">
+      <div class="ac-icon">✦</div>
+      <h3>الألوان ودلالاتها الرمزية</h3>
+      <ul>
+        <li>الأبيض: يرمز إلى الطهارة والنقاء (اللون السائد في الجامع)</li>
+        <li>الأزرق في الأحواض: يرمز إلى الهدوء والسكينة</li>
+        <li>الأخضر في السجادة: لون ثياب أهل الجنة، يحبه العرب والمسلمون وكان محبباً للشيخ زايد رحمه الله</li>
+        <li>الإضاءة الخارجية تتبع منازل القمر الـ28: تتدرج من الأبيض إلى الأزرق</li>
+        <li>الإضاءة الداخلية قوية: تعكس عقيدة المغفرة والرحمة في الإسلام (بخلاف الكنائس التي تميل للظلمة لتعكس فكرة الخطيئة)</li>
+        <li>ألوان أسفل الثريات: مراحل نضوج ثمار النخيل (الخلال، البسر، التمر)</li>
+      </ul>
+    </div>
+
+    <div class="ac fi wide-2">
+      <div class="ac-icon">🖋</div>
+      <h3>الزخرفة والخطوط الإسلامية</h3>
+      <p>أكثر من 80 لوحة زخرفية تجمع بين مدرستين زخرفيتين:</p>
+      <ul>
+        <li>زخارف نباتية (تأثير الذائقة والزخارف في المشرق الإسلامي) — نقل الطبيعة بشكل واقعي منمّق</li>
+        <li>أنماط هندسية (تأثير الذائقة والزخارف من المغرب الإسلامي) — أشكال هندسية متكررة ومتشابكة</li>
+        <li>الخط الإسلامي المستخدم: النسخ — الكوفي — الثلث (ثلاثة أساليب خطية كلاسيكية)</li>
+        <li>الفن التجريدي: يعيد توظيف الطبيعة لكن يجرّدها من معناها المادي المباشر</li>
+        <li>الهدف من التجريد: إبعاد الإنسان عن التعلق بالمادة وتوجيهه نحو التأمل والسياحة في عالم الغيب</li>
+        <li>حائط القبلة: مزيّن بزهور خماسية تحتوي أسماء الله الحسنى بالذهب — الزهرة الخالية في الأعلى ترمز لاسم الله الأعظم المجهول</li>
+      </ul>
+    </div>
+
+    <div class="ac fi">
+      <div class="ac-icon">💎</div>
+      <h3>الثريات — من النخلة للكريستال</h3>
+      <ul>
+        <li>7 ثريات: القاعة الرئيسية (12 طن)، القاعات الجانبية (1.4 طن لكل منها)</li>
+        <li>شكلها مستوحى من أشجار النخيل مقلوبةً</li>
+        <li>الألوان أسفلها: مراحل نضوج ثمار النخيل (الخلال والبسر وغيرها)</li>
+        <li>صُنعت في ألمانيا من الفولاذ وزجاج مورانو الإيطالي عالي النقاء</li>
+        <li>مطعّمة بالذهب وكريستال سواروفسكي</li>
+        <li>الجامع بأكمله: ~40 مليون قطعة كريستال في جميع الثريات</li>
+        <li>ثريةٌ خفيةٌ خلف حائط القبلة في مكان لا يصله الزوار عادةً</li>
+      </ul>
+    </div>
+
+    <div class="ac fi d1">
+      <div class="ac-icon">🌿</div>
+      <h3>السجادة والمحراب والمنبر</h3>
+      <ul>
+        <li>أكبر سجادة في العالم: 5700 م² و35 طناً</li>
+        <li>صُنعت في إيران، عمل على حياكتها 1200 حائك</li>
+        <li>قطعة واحدة الآن (كانت 9 قطع وُصلت ببعضها)</li>
+        <li>تصميم كل قطاع من السجادة يعكس شكل الثريا التي تعلوه مباشرةً</li>
+        <li>المحراب: ورق الذهب + فسيفساء الزجاج + رخام إيطالي — مستوحى من أنهار العسل واللبن في الجنة</li>
+        <li>رخام الحائط إيطالي "أكوابيانكا"</li>
+        <li>المنبر: خشب الجوز مطعّم بالذهب الأبيض</li>
+      </ul>
+    </div>
+
+    <div class="ac fi d2">
+      <div class="ac-icon">⚙</div>
+      <h3>تقنية بييترا دورا والأعمدة</h3>
+      <ul>
+        <li>1096 عموداً في الجامع بالطراز التركي</li>
+        <li>بييترا دورا: تقنية إيطالية من القرن السادس عشر — تطعيم الرخام بالأحجار شبه الكريمة يدوياً</li>
+        <li>أحيا الشيخ زايد رحمه الله هذه التقنية بعد أن كادت تندثر تماماً</li>
+        <li>أقامت عائلات إيطالية متخصصة معسكراً كاملاً داخل موقع الجامع</li>
+        <li>العمل يدوي بالكامل: "حبةً تلو الحبة"</li>
+        <li>مثالٌ نادر على إنقاذ الحضارة الإسلامية لإرثٍ أوروبي وتوظيفه في خدمة الفن الإسلامي</li>
+      </ul>
+    </div>
+
+    <div class="ac fi">
+      <div class="ac-icon">📖</div>
+      <h3>تلاوة القرآن المستمرة</h3>
+      <ul>
+        <li>تلاوة مستمرة على مدار 24 ساعة يومياً بلا انقطاع</li>
+        <li>17 مقرئاً يتناوبون كل ساعة</li>
+        <li>يختمون المصحف كاملاً كل يوم ونصف تقريباً</li>
+        <li>ترفع المكانة الروحية للجامع فوق كونه مجرد مبنى للصلاة</li>
+        <li>المكتبة: كانت في المنارة، انتقلت الآن إلى مركز الزوار</li>
+        <li>مركز الزوار افتُتح عام 2020: يضم المكتبة + سوق الجامع + متحف "نور وسلام"</li>
+      </ul>
+    </div>
+
+    <div class="ac fi d1">
+      <div class="ac-icon">💡</div>
+      <h3>الفسيفساء والهندسة البصرية</h3>
+      <ul>
+        <li>استخدام الفسيفساء: لتكسير الضوء وإعطائه تأثيراً جمالياً آمناً</li>
+        <li>20 مليون قطعة صغيرة تكوّن الصحن الخارجي</li>
+        <li>كل قطعة صغيرة تعكس الضوء بزاوية مختلفة قليلاً عن جارتها</li>
+        <li>انعكاس منتشر بدلاً من انعكاس مركّز — يمنع الإبهار الضوئي</li>
+        <li>قنوات تصريف المياه مخفية تحت الخطوط الفاصلة بين القطع</li>
+        <li>كل من هذه القرارات الهندسية خدم الوظيفة والجمال معاً</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<div class="or-div">❧ ✦ ❧</div>
+
+<!-- ══ DR QUESTIONS SECTION ══════════════════════════════════════ -->
+<section id="questions-sec">
+<div class="sec">
+  <div class="fi">
+    <span class="label">أسئلة الدراسة</span>
+    <h2 class="sh">أسئلة الدكتور</h2>
+    <div class="gline"></div>
+    <p class="sub-p">إجابات تحليلية وأكاديمية على الأسئلة المطروحة.</p>
+  </div>
+
+  <div class="q-grid">
+
+    <!-- Q1: الطرز الجديدة في الجامع -->
+    <div class="q-card full fi">
+      <!--
+        ══════════════════════════════════════════════
+        IMAGE SLOT Q1 — الطرز المعمارية
+        .q-photo → background-image: url('minarets_styles.jpg')
+        Best: صورة المئذنة كاملة أو القباب من الخارج
+        ══════════════════════════════════════════════
+      -->
+      <div class="q-photo" style="background-image:url('')">
+        <span class="q-photo-label">صورة المآذن أو القباب — تظهر تعدد الطرازات</span>
+        <span class="q-photo-badge">الطرز المعمارية</span>
+      </div>
+      <div class="q-body">
+        <div class="q-num">١</div>
+        <h3 class="q-title">ما الجديد في جامع الشيخ زايد من حيث الطرز المعمارية؟</h3>
+        <p>
+          ما يميّز جامع الشيخ زايد الكبير عن سائر المساجد في العالم هو أنه لا ينتمي إلى طرازٍ معماري واحد، 
+          بل هو <strong>حوارٌ معماري حضاري</strong> يجمع في صرحٍ واحد أبرز مدارس الفن الإسلامي عبر التاريخ.
+        </p>
+        <p>
+          الجديد الحقيقي هو هذا <strong>التوليف غير المسبوق</strong>: لم يسبق أن اجتمعت هذه الطرازات المتعددة 
+          في بناءٍ واحد بهذا المستوى من التناسق والانسجام البصري.
+        </p>
+        <div class="q-block">
+          <div class="q-block-lbl">تفصيل الطرازات في كل عنصر</div>
+          <p>
+            <strong>القباب الـ96:</strong> خارجها مغوليٌّ مستوحى من تاج محل، بينما داخلها يحمل الروح المغربية الأندلسية — قبةٌ واحدة تحكي قصتين.<br/><br/>
+            <strong>المآذن الأربع (107م):</strong> كل مئذنة هي موسوعةٌ معمارية قائمة بذاتها: قاعدتها المربعة أندلسية/مغربية، وسطها عثماني تركي، وقمتها "الجوزة" مملوكية مصرية — ثلاث حضارات في ارتفاع 107 أمتار.<br/><br/>
+            <strong>الأقواس والأعمدة:</strong> الأقواس مستوحاة من العمارة الأندلسية والفارسية، والأعمدة المفرقة بالطراز التركي العثماني.<br/><br/>
+            <strong>الزخارف:</strong> نباتيةٌ من المشرق الإسلامي، وهندسيةٌ من المغرب الإسلامي — مدرستان تتعايشان على الجدار نفسه.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2: الفن التجريدي -->
+    <div class="q-card fi">
+      <!--
+        ══════════════════════════════════════════════
+        IMAGE SLOT Q2 — الفن التجريدي
+        .q-photo → background-image: url('abstract_art_wall.jpg')
+        Best: صورة حائط القبلة أو لوحة زخرفية تجريدية
+        ══════════════════════════════════════════════
+      -->
+      <div class="q-photo" style="background-image:url('')">
+        <span class="q-photo-label">صورة حائط القبلة أو الزخارف التجريدية</span>
+        <span class="q-photo-badge">الفن التجريدي</span>
+      </div>
+      <div class="q-body">
+        <div class="q-num">٢</div>
+        <h3 class="q-title">ما دلالة الفن التجريدي في الجامع؟</h3>
+        <p>
+          الفن التجريدي في جامع الشيخ زايد ليس مجرد أسلوبٍ جمالي، بل هو <strong>فلسفةٌ روحية مقصودة</strong>. 
+          يعتمد هذا الفن على استعارة عناصر الطبيعة — الزهور والأوراق والأغصان — ثم تجريدها من معناها المادي المباشر 
+          وإعادة توظيفها في سياقٍ روحي لا دنيوي.
+        </p>
+        <p>
+          الهدف العميق هو <strong>إبعاد العقل عن التعلق بالمادة</strong> وفتح نافذة للتأمل في ما هو أبعد مما تدركه 
+          الحواس. الزهرة هنا لا تعني زهرةً حقيقية — بل هي دعوةٌ للتأمل في خالقها.
+        </p>
+        <div class="q-block">
+          <div class="q-block-lbl">مثال حي: حائط القبلة</div>
+          <p>
+            حائط القبلة مزيّنٌ بزهور خماسية تحتوي في داخلها أسماء الله الحسنى مكتوبةً بالذهب — 
+            وتُركت زهرةٌ واحدة في الأعلى <strong>خاليةً تماماً</strong>، رمزاً للأسماء الإلهية المطلقة 
+            التي لا يعلمها إلا الله.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3: الصدمة العاطفية / الشعور الروحاني -->
+    <div class="q-card fi d1">
+      <!--
+        ══════════════════════════════════════════════
+        IMAGE SLOT Q3 — الشعور الروحاني
+        .q-photo → background-image: url('interior_atmosphere.jpg')
+        Best: صورة داخلية تظهر الضوء والاتساع والهدوء
+        ══════════════════════════════════════════════
+      -->
+      <div class="q-photo" style="background-image:url('')">
+        <span class="q-photo-label">صورة داخلية — الضوء والاتساع والهدوء</span>
+        <span class="q-photo-badge">الأثر الروحي</span>
+      </div>
+      <div class="q-body">
+        <div class="q-num">٣</div>
+        <h3 class="q-title">لماذا يُصاب كثيرٌ من الزوار بصدمةٍ عاطفية وشعورٍ روحاني حتى البكاء؟</h3>
+        <p>
+          الجواب يبدأ من الضوء. ليس الضوء الحرفي فحسب، بل الضوء بوصفه رسالةً عقدية يترجمها البناء 
+          قبل أن يُدركها العقل. لفهم لماذا يبكي الزوار في هذا الجامع، علينا أن نفهم أولاً لماذا هو 
+          <strong>مضاءٌ بهذه الطريقة</strong>.
+        </p>
+        <div class="q-block">
+          <div class="q-block-lbl">🕌 فلسفة الضوء في الإسلام — الله غفورٌ رحيم</div>
+          <p>
+            المساجد في الإسلام مضاءةٌ بقوة لأن الفلسفة الإسلامية تقوم على أن <strong>الله غفورٌ رحيم</strong>، 
+            وأن الإنسان مدعوٌّ للحضور بلا خوفٍ ولا حواجز. المسجد يقول بلغة العمارة: 
+            <em>"تعال كما أنت — الرحمة أوسع من الذنوب."</em>
+            لذلك فضاؤه منفتحٌ ومضيء ودافئ، يُشعر الداخل بالقبول لا بالحكم.
+          </p>
+        </div>
+        <div class="q-block">
+          <div class="q-block-lbl">⛪ بالمقارنة مع الديانة المسيحية</div>
+          <p>
+            في المقابل، تميل الكنائس التقليدية بالديانة المسيحية  
+            إلى الفضاءات الخافتة والأجواء الغامقة، وهو ما يعكس فلسفةً عقدية مختلفة تقوم على 
+            مفهوم <strong>الخطيئة الأصلية</strong>: الإنسان يأتي خاطئاً يطلب المغفرة، 
+            فيعكس الظلامُ ثقلَ هذه الخطيئة قبل الحصول على النور والغفران.
+            البناءان يُترجمان عقديتين — لا أفضلية بينهما، بل فارقٌ في الرسالة.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4: المسجد vs الكنيسة -->
+    <div class="q-card full fi">
+      <!--
+        ══════════════════════════════════════════════
+        IMAGE SLOT Q4 — مقارنة المسجد والكنيسة
+        يمكن تقسيم هذا الـ photo slot لصورتين جنباً لجنب
+        يسار: صورة داخل كنيسة (ظلام + نوافذ ملونة)
+        يمين: صورة داخل الجامع (ضياء + انفتاح)
+        .q-photo → background-image: url('mosque_interior_bright.jpg')
+        ══════════════════════════════════════════════
+      -->
+      <div class="q-photo" style="background-image:url('');height:240px">
+        <span class="q-photo-label">صورة داخل الجامع المضيء — أو مقارنة بصرية مع كنيسة</span>
+        <span class="q-photo-badge">المسجد ↔ الكنيسة</span>
+      </div>
+      <div class="q-body">
+        <div class="q-num">٤</div>
+        <h3 class="q-title">مقارنة فلسفية: لماذا المسجد مضيءٌ والكنيسة مُعتمة؟ — الضوء وعلاقته بالعقيدة</h3>
+        <p>
+          الفرق في الإضاءة بين المسجد والكنيسة ليس قراراً جمالياً عشوائياً — بل هو <strong>ترجمةٌ معمارية مباشرة 
+          لفلسفتين عقديتين مختلفتين</strong> حول طبيعة العلاقة بين الإنسان وربّه.
+        </p>
+        <table class="cmp-table">
+          <tr>
+            <th>وجه المقارنة</th>
+            <th class="mosque">المسجد — جامع الشيخ زايد</th>
+            <th class="church">الكنيسة</th>
+          </tr>
+          <tr>
+            <td>الإضاءة</td>
+            <td class="mosque">ضوءٌ قوي ومنفتح — نوافذ واسعة</td>
+            <td class="church">خافتٌ وغامق — نوافذ ملونة تُصفّي الضوء</td>
+          </tr>
+          <tr>
+            <td>الرسالة العقدية</td>
+            <td class="mosque">الله غفورٌ رحيم — تعال كما أنت</td>
+            <td class="church">الإنسان خاطئٌ بطبعه — الخطيئة الأصلية</td>
+          </tr>
+          <tr>
+            <td>الشعور المقصود</td>
+            <td class="mosque">الرجاء والانشراح والدفء الروحي</td>
+            <td class="church">التوبة والخشوع والشعور بالثقل</td>
+          </tr>
+          <tr>
+            <td>الفضاء المعماري</td>
+            <td class="mosque">مفتوح وأفقي — يدعو للاسترخاء والطمأنينة</td>
+            <td class="church">رأسيٌّ ضيق — يدفع العين للأعلى بالتوبة</td>
+          </tr>
+          <tr>
+            <td>التعليم الديني المُضمَّن</td>
+            <td class="mosque">المسجد يقول: "أنت مقبولٌ ومرحَّبٌ بك"</td>
+            <td class="church">الكنيسة تقول: "اعترف وتطهّر أولاً"</td>
+          </tr>
+        </table>
+        <div class="q-block" style="margin-top:16px">
+          <div class="q-block-lbl">خلاصة فلسفية</div>
+          <p>
+            الإسلام يقوم على أن الله غفورٌ رحيم — وأن الإنسان ليس محتاجاً للوساطة أو الطقوس للوصول إلى ربّه. 
+            لذلك المسجد مضاءٌ ومنفتح: هو دعوةٌ مباشرة بلا حواجز. 
+            في المقابل، تقوم فلسفة الكنيسة التقليدية على فكرة الخطيئة الأصلية، فالإنسان يأتي خائفاً 
+            متعباً يسعى للتطهير — وهو ما يُترجمه الفضاء المعتم والأجواء الثقيلة.
+            <br/><br/>
+            <strong>المساجد تقول: تعال، الله غفور رحيم.</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end q-grid -->
+</div>
+</section>
+
+<div class="or-div">❧ ✦ ❧</div>
+
+<!-- ══ GAINS ══ -->
+<section id="gains-sec">
+<div class="sec">
+  <div class="fi" style="text-align:center;max-width:620px;margin:0 auto">
+    <span class="label" style="justify-content:center">المكتسبات</span>
+    <h2 class="sh" style="text-align:center">ماذا أفدت من هذه الرحلة؟</h2>
+    <div class="gline" style="margin:16px auto 0"></div>
+  </div>
+  <div class="gains-grid" style="margin-top:44px">
+    <div class="gain fi">
+      <div class="gain-icon">🔬</div>
+      <h3>الفائدة العلمية والهندسية</h3>
+      <p>اكتشفتُ توظيف الخصائص الفيزيائية في الهندسة المعمارية: مسامية الرخام للتبريد الحراري، وقطع الفسيفساء الصغيرة لتكسير الانعكاس الضوئي، وفواصل التمدد الحراري، وقنوات تصريف المياه المخفية. كل مشكلة هندسية حُلّت بشكل جمالي.</p>
+    </div>
+    <div class="gain fi d1">
+      <div class="gain-icon">🌍</div>
+      <h3>البُعد الثقافي والحضاري</h3>
+      <p>أدركتُ أن الحضارة الإسلامية لم تُنتج فنّها في عزلة، بل استوعبت الحضارات المجاورة: أحيت تقنيةً إيطاليةً كادت تندثر، واستوردت زجاج مورانو وكريستال سواروفسكي، ومزجت طرازات المغول والأتراك والأندلسيين — مع الحفاظ على هويتها الإسلامية المميزة.</p>
+    </div>
+    <div class="gain fi d2">
+      <div class="gain-icon">💭</div>
+      <h3>التأمل الفكري والجمالي</h3>
+      <p>تأملتُ في مفهوم الجمال الإسلامي: أنه ليس ترفاً بصرياً بل قيمةٌ روحيةٌ هادفة. الفن التجريدي في الجامع يُبعد الإنسان عن التعلق بالمادة ويوجهه نحو التأمل وما لا تدركه الحواس — هذا تصميمٌ نفسيٌّ مقصودٌ وعميق.</p>
+    </div>
+    <div class="gain fi d3">
+      <div class="gain-icon">🌱</div>
+      <h3>النمو الشخصي</h3>
+      <p>خرجتُ بيقين أن التفاصيل الصغيرة هي ما يصنع العظمة. حبةٌ واحدة من الكريستال، أو قطعة رخام بحجم طابعة بريد، أو خيط واحد في سجادة — كل منها محسوبٌ ومقصودٌ ويؤدي دوراً. هذا ما أريد أن أحمله معي في مسيرتي المهنية كمهندس.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery-sec" class="sec-cream2">
+<div class="sec">
+  <div class="fi">
+    <span class="label">معرض الصور</span>
+    <h2 class="sh">لحظات من الرحلة</h2>
+    <div class="gline"></div>
+    <p class="sub-p" style="margin-bottom:0">انقر على أي صورة للعرض الكامل.</p>
+  </div>
+  <div class="masonry-grid fi" id="masonry-grid"></div>
+  <div style="text-align:center;margin-top:32px" id="gallery-footer">
+    <span id="gallery-counter" style="display:block;color:var(--muted);font-size:.8rem;margin-bottom:14px"></span>
+    <button id="gallery-load-more" class="gallery-more-btn">
+      عرض المزيد من الصور ↓
+    </button>
+  </div>
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lb-inner">
+    <button class="lb-close" id="lb-close">✕</button>
+    <button class="lb-prev" id="lb-prev">‹</button>
+    <button class="lb-next" id="lb-next">›</button>
+    <img id="lb-img" src="" alt=""/>
+  </div>
+</div>
+
+<!-- ══ CONCLUSION ══ -->
+<section id="conc-sec">
+<div class="sec">
+  <div class="conc-body fi">
+    <span class="label" style="justify-content:center">الخاتمة</span>
+    <h2 class="sh" style="text-align:center;color:#fff">ختام الرحلة وخلاصة التجربة</h2>
+    <div class="gline" style="margin:16px auto"></div>
+
+    <blockquote class="conc-q">
+      جامع الشيخ زايد الكبير ليس مجرد مبنىً للعبادة، بل هو رسالةٌ حضاريةٌ تخاطب كل من يقف أمامه بلغة الجمال والروحانية والعلم.
+    </blockquote>
+
+    <p class="conc-p">خرجتُ من هذه الرحلة بيقين راسخ أن الفن الإسلامي الحقيقي ليس زخرفةً على السطح، بل بنيانٌ فكريٌّ متماسكٌ. كل قرارٍ في هذا الجامع — من اختيار نوع الرخام إلى تصميم قطع الفسيفساء إلى السجادة — يحمل حكمةً وهندسةً ودلالةً متشابكةً لا يمكن الفصل بينها.</p>
+
+    <p class="conc-p">أدركتُ أن التميز الحضاري لا يأتي من الرفض ولا من التقليد الأعمى، بل من الاستيعاب الذكي: أن تأخذ تقنية بييترا دورا من إيطاليا وثريات من ألمانيا وسجادة من إيران وكريستال من النمسا، ثم توحّد كل ذلك في رؤيةٍ جمالية وروحية إسلامية خالصة — هذا هو جوهر الانفتاح الحضاري.</p>
+
+    <div class="pnote fi">
+      <div class="pnote-lbl">ملاحظة</div>
+      <p class="pnote-txt">تم إعداد هذا التقرير بصيغة رقمية تفاعلية، مستفيدًا من المهارات والمعارف التي اكتسبتها خلال أربع سنوات من دراستي في تخصص هندسة الحاسوب، حيث سعيت إلى تقديم تجربة مختلفة تجمع بين الجانب الأكاديمي والتقني بطريقة إبداعية تعكس فهمي للمحتوى العلمي وتطبيقي العملي له.</p>
+      <div class="pnote-name">سعيد البريكي</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <span>جامع الشيخ زايد الكبير</span> · سعيد البريكي · تقرير الرحلة العلمية
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+/* ════════════════════════════════════════════════════════════════
+   🖼  IMAGE CONFIGURATION — PUT ALL YOUR IMAGE PATHS HERE
+   ════════════════════════════════════════════════════════════════
+   Just replace the empty '' with your image path or URL.
+   Examples:
+     'mosque.jpg'                  ← file in same folder
+     'images/hero.jpg'             ← file in subfolder
+     'https://example.com/img.jpg' ← online image
+   ════════════════════════════════════════════════════════════════ */
+
+const IMAGES = {
+
+  // ── Main sections ─────────────────────────────────────────────
+  hero:         'hero.jpg',   // خلفية الصفحة الرئيسية — wide exterior shot, best at dusk
+  intro:        'intro.jpg',   // صورة المقدمة الجانبية — aerial or golden-hour exterior
+  hotspot:      'hot.jpg',   // الصورة البانورامية للمستكشف التفاعلي — wide courtyard view
+  analysisFeat: 'feat.jpg',   // التحليل الفكري — arabesque / mosaic close-up
+
+  // ── Slider comparison ─────────────────────────────────────────
+  sliderBefore: 'after.png',   // يمين السلايدر — رخام كبير لامع (glare side)
+  sliderAfter:  'before.jpeg',   // يسار السلايدر — فسيفساء قطع صغيرة (soft light side)
+
+  // ── Trip station cards (8 stops) ──────────────────────────────
+  station1:  's1.jpg',   // ١ — الصحن الخارجي والفسيفساء
+  station2:  's2.jpg',   // ٢ — المآذن الأربع
+  station3:  's3.jpg',   // ٣ — الأعمدة وبييترا دورا
+  station4:  's4.jpg',   // ٤ — الأحواض المائية والرخام المقدوني
+  station5:  's5.png',   // ٥ — الإضاءة القمرية
+  station6:  's6.jpg',   // ٦ — الخطوط الإسلامية
+  station7a: 's7a.jpg',   // ٧ — الفن التجريدي (الصورة الأولى: نباتي)
+   station7b: 's7b.jpg', // ٧ — الفن التجريدي (الصورة الثانية: هندسي)
+   station8:  's8.jpg',   // ٨ — القاعة الرئيسية والثريات
+ station9:  's9.jpg',         // ٩ — السجادة الكبرى والمحراب
+ station10: 's10.jpg',         // ١٠ — الحيلة الهندسية في الأعمدة
+
+  // ── Map replacement photo ─────────────────────────────────────
+  mapPhoto: 'map.png',   // صورة بانورامية أو خريطة الجامع — replace the Leaflet map
+
+  // ── Gallery — add up to 100 image filenames ─────────────────
+  // Just list your filenames in order, e.g: 'IMG_001.jpg'
+  // All files must be in the same folder as this HTML file
+  gallery: [
+  'g(1).jpg',
+  'g(2).jpg',
+  'g(3).jpg',
+  'g(4).jpg',
+  'g(5).jpg',
+  'g(6).jpg',
+  'g(7).jpg',
+  'g(8).jpg',
+  'g(9).jpg',
+  'g(10).jpg',
+  'g(11).jpg',
+  'g(12).jpg',
+  'g(13).jpg',
+  'g(14).jpg',
+  'g(15).jpg',
+  'g(16).jpg',
+  'g(17).jpg',
+  'g(18).jpg',
+  'g(19).jpg',
+  'g(20).jpg',
+  'g(21).jpg',
+  'g(22).jpg',
+  'g(23).jpg',
+  'g(24).jpg',
+  'g(25).jpg',
+  'g(26).jpg',
+  'g(27).jpg',
+  'g(28).jpg',
+  'g(29).jpg',
+  'g(30).jpg',
+  'g(31).jpg',
+  'g(32).jpg',
+  'g(33).jpg',
+  'g(34).jpg',
+  'g(35).jpg',
+  'g(36).jpg',
+  'g(37).jpg',
+  'g(38).jpg',
+  'g(39).jpg',
+  'g(40).jpg',
+  'g(41).jpg',
+  'g(42).jpg',
+  'g(43).jpg',
+  'g(44).jpg',
+  'g(45).jpg',
+  'g(46).jpg',
+  'g(47).jpg',
+  'g(48).jpg',
+  'g(49).jpg',
+  'g(50).jpg',
+  'g(51).jpg',
+  'g(52).jpg',
+  'g(53).jpg',
+  'g(54).jpg',
+  'g(55).jpg',
+  'g(56).jpg',
+  'g(57).jpg',
+  'g(58).jpg',
+  'g(59).jpg',
+  'g(60).jpg',
+  'g(61).jpg',
+  'g(62).jpg',
+  'g(63).jpg',
+  'g(64).jpg',
+  'g(65).jpg',
+  'g(66).jpg',
+  'g(67).jpg',
+  'g(68).jpg',
+  'g(69).jpg',
+  'g(70).jpg',
+  'g(71).jpg',
+  'g(72).jpg',
+  'g(73).jpg',
+  'g(74).jpg',
+  'g(75).jpg',
+  'g(76).jpg',
+  'g(77).jpg',
+  'g(78).jpg',
+  'g(79).jpg',
+  'g(80).jpg',
+  'g(81).jpg',
+  'g(82).jpg',
+  'g(83).jpg',
+  'g(84).jpg',
+  'g(85).jpg',
+  'g(86).jpg',
+  'g(87).jpg',
+  'g(88).jpg',
+  'g(89).jpg',
+  'g(90).jpg',
+  'g(91).jpg',
+  'g(92).jpg',
+  'g(93).jpg',
+  'g(94).jpg',
+  'g(95).jpg',
+  'g(96).jpg',
+  'g(97).jpg',
+  'g(98).jpg',
+  'g(99).jpg',
+],
+
+  // ── Dr Questions section ──────────────────────────────────────
+  q1: 'q1.jpg',   // الطرز المعمارية — minarets or domes showing multiple styles
+  q2: 's7a.jpg',   // الفن التجريدي — qibla wall or arabesque panel
+  q3: 'q3.jpg',   // الشعور الروحاني — interior atmosphere, light and space
+  q4: 'q4.jpg',   // المسجد vs الكنيسة — bright mosque interior
+  q5: '',   // الأعمدة الهندسية — column close-up showing vertical decoration
+
+};
+
+/* ════════════════════════════════════════════════════════════════
+   ⚙  AUTO-APPLY — No need to edit anything below this line
+   ════════════════════════════════════════════════════════════════ */
+function applyImage(selector, src, prop) {
+  if (!src) return;
+  const el = document.querySelector(selector);
+  if (!el) return;
+  if (prop === 'bg') {
+    el.style.backgroundImage    = `url('${src}')`;
+    el.style.backgroundSize     = 'cover';
+    el.style.backgroundPosition = 'center';
+    el.style.backgroundRepeat   = 'no-repeat';
+  }
+}
+function applyImages() {
+  // Main sections
+  applyImage('.hero-bg',     IMAGES.hero,         'bg');
+  applyImage('.intro-img',   IMAGES.intro,        'bg');
+  applyImage('.hs-img',      IMAGES.hotspot,      'bg');
+  applyImage('.an-feat-img', IMAGES.analysisFeat, 'bg');
+
+  // Slider
+  applyImage('.cmp-before',  IMAGES.sliderBefore, 'bg');
+  applyImage('.cmp-after',   IMAGES.sliderAfter,  'bg');
+
+  // Apply images to station cards
+  // Station 7 is sc-dual with 2 .sc-img already set in HTML — skip those two
+  const allScImgs = [...document.querySelectorAll('.sc-img')];
+  const stationImgs = [
+    IMAGES.station1,  // ١ الصحن
+    IMAGES.station2,  // ٢ المآذن
+    IMAGES.station3,  // ٣ الأعمدة بييترا دورا
+    IMAGES.station4,  // ٤ الأحواض
+    IMAGES.station5,  // ٥ الإضاءة
+    IMAGES.station6,  // ٦ الخطوط
+    // station 7 has 2 .sc-img (dual) — already set via imgAlt in HTML, skip both
+    null, null,
+    IMAGES.station8,  // ٨ القاعة والثريات
+    IMAGES.station9,  // ٩ السجادة والمحراب
+    IMAGES.station10  // ١٠ الحيلة الهندسية
+  ];
+  allScImgs.forEach((el, i) => {
+    if (stationImgs[i]) el.style.backgroundImage = `url('${stationImgs[i]}')`;
+  });
+  // Station 7 second image override from IMAGES config
+  const sc7img2 = document.getElementById('sc7-img2');
+  if (sc7img2 && IMAGES.station7b) sc7img2.style.backgroundImage = `url('${IMAGES.station7b}')`;
+  // Station 7 first image override
+  const sc7img1 = allScImgs[6];
+  if (sc7img1 && IMAGES.station7a) sc7img1.style.backgroundImage = `url('${IMAGES.station7a}')`;
+
+  // Question cards (4 now — Q5 removed)
+  const qImgs = [IMAGES.q1, IMAGES.q2, IMAGES.q3, IMAGES.q4];
+  document.querySelectorAll('.q-photo').forEach((el, i) => {
+    if (qImgs[i]) el.style.backgroundImage = `url('${qImgs[i]}')`;
+  });
+}
+document.addEventListener('DOMContentLoaded', applyImages);
+
+/* ── DATA: Every stop from the source document ──────────────────── */
+const tripStops = [
+  {
+    id:1, lat:24.41281, lng:54.47475,
+    title:"الصحن الخارجي والفسيفساء الهندسية",
+    tag:"هندسة بصرية · مواد",
+    imgAlt:"صورة الصحن الخارجي من الأعلى تظهر نمط الفسيفساء",
+    desc:"يمتد الصحن على مساحة 17,400 م²، مفروشاً بفسيفساء من نحو 20 مليون قطعة رخامية صغيرة. قنوات تصريف المياه مخفية تحت الخطوط الفاصلة بين القطع.",
+    arch:"استخدام القطع الصغيرة يهدف إلى كسر انعكاس الضوء حتى لا يؤذي العين، على عكس الرخام ذي القطع الكبيرة الذي يسبب انعكاساً حاداً كالمرآة يضر البصر في شمس أبوظبي الحارقة.",
+    eng:"فواصل تمدد حراري تُركت بلا تعبئة بين القطع الداخلية للسماح بالمد والجزر الحراري ومنع تكسر الأطراف عند ارتفاع الحرارة. قنوات تصريف بين فواصل الأرضية لإدارة مياه الأمطار.",
+    cult:"الصحن يعمل كمنطقة استيعاب للحشود في أوقات الذروة — حين تمتلئ القاعة الرئيسية (5700 م²) في الجمعة ورمضان، يستوعب الصحن (17,400 م²) الباقين في فضاءٍ منظّم. كما يوفر تهويةً طبيعيةً تمنع ارتفاع الحرارة عند التجمعات الكبيرة.",    reflect:"وقفتُ في الصحن أحدّق في هذا البساط المتلألئ وأنا أعلم أن كل قطعة صغيرة منه وُضعت لسببٍ هندسي مدروس — لحظةٌ يلتقي فيها الجمال بالعلم.",
+    popupLearn:"20 مليون قطعة فسيفساء صغيرة تمنع إبهار الضوء بدلاً من الرخام الكبير المعكوس.",
+    popupReflect:"أدهشني أن ما بدا زخرفةً هو في حقيقته هندسةٌ بصريةٌ متقدمة."
+  },
+  {
+    id:2, lat:24.41320, lng:54.47410,
+    title:"المآذن الأربع — موسوعة معمارية",
+    tag:"تعدد الطرازات",
+    imgAlt:"صورة مئذنة الجامع تظهر تقسيماتها الثلاث",
+    desc:"المآذن الأربع ترتفع 107 أمتار، وكل مئذنة تحكي قصة اندماج ثلاث حضارات إسلامية في بنيان واحد.",
+    arch:"الجزء السفلي المربع: طراز مغربي/أندلسي. الجزء الأوسط: طراز تركي عثماني. الجزء العلوي 'الجوزة': طراز مملوكي مصري. تصميمٌ يروي تاريخ الفن الإسلامي من الغرب إلى الشرق في ارتفاع 107م.",
+    eng:"ارتفاع 107م يتطلب هندسةً إنشائيةً دقيقةً لمقاومة الرياح والزلازل. اختيار الطرازات الثلاثة لم يكن عشوائياً بل دراسةً جمالية تاريخية متعمدة.",
+    cult:"المئذنة في التراث الإسلامي منارةٌ للأذان ورمزٌ للحضور الإسلامي. أن تجمع ثلاثة طرازات فيها هو إعلانٌ عن وحدة الأمة الإسلامية رغم تنوع حضاراتها.",
+    reflect:"وقفتُ أمام المئذنة طويلاً وأنا أحاول تمييز الحد بين كل طراز وما يليه — كأنني أقرأ كتاباً في تاريخ الفن الإسلامي عمودياً.",
+    popupLearn:"مئذنة واحدة = ثلاثة طرازات: أندلسي (أسفل) + عثماني (وسط) + مملوكي (أعلى).",
+    popupReflect:"لم أكن أعرف أن المئذنة وحدها يمكن أن تكون درساً في تاريخ الحضارة الإسلامية."
+  },
+  {
+    id:3, lat:24.41300, lng:54.47560,
+    title:"الأعمدة وتقنية بييترا دورا",
+    tag:"تقنية إيطالية · إحياء تراث",
+    imgAlt:"صورة عمود قريبة تظهر تطعيم الأحجار شبه الكريمة",
+    desc:"1096 عموداً في الجامع بالطراز التركي. كل عمود مطعّم بتقنية 'بييترا دورا': تطعيم الرخام بالأحجار شبه الكريمة يدوياً حبةً بحبة.",
+    arch:"بييترا دورا تقنيةٌ إيطاليةٌ من القرن السادس عشر الميلادي. أحيا الشيخ زايد رحمه الله هذه التقنية التي كانت قد قاربت على الاندثار. أقامت عائلات إيطالية متخصصة معسكراً كاملاً في موقع الجامع وعملت على الأعمدة يدوياً حبةً تلو الحبة.",
+    eng:"كل قطعة حجرٍ شبه كريم تُقطع بدقة ميليمترية لتناسب الفراغ المحدد لها في الرخام. العمل اليدوي الكامل جعل كل عمود من الـ1096 فريداً.",
+    cult:"مثالٌ فريدٌ على أن الحضارة الإسلامية أنقذت إرثاً أوروبياً من الاندثار، ووظّفته في خدمة الفن الإسلامي. الانفتاح الحضاري لا يعني التقليد بل التوظيف الذكي.",
+    reflect:"فكّرتُ كثيراً في مفارقة أن يُنقذ مسلمٌ إرثاً إيطالياً ويحييه في أكبر جوامع العالم الإسلامي — هذا هو جوهر الحضارة الحقيقية.",
+    popupLearn:"بييترا دورا: تقنية إيطالية من القرن 16 أُحييت بالجامع بعد أن كادت تندثر.",
+    popupReflect:"1096 عموداً، كل منها تحفةٌ يدويةٌ مستقلة."
+  },
+  {
+    id:4, lat:24.41230, lng:54.47450,
+    title:"الأحواض المائية والرخام المقدوني",
+    tag:"هندسة بيئية · تبريد",
+    imgAlt:"صورة الأحواض المائية ليلاً تعكس الأعمدة",
+    desc:"10 أحواض تُسمّى 'المكسوة' لأنها تعكس صور الأعمدة. الرخام الطبيعي المقدوني (سيفيك) مادةٌ هندسيةٌ بامتياز.",
+    arch:"الأحواض تعكس صورة الأعمدة بصرياً وتضاعف الإحساس بالعمق المعماري. توجد عشرة أحواض تحيط بالجامع من جميع الجهات.",
+    eng:"الرخام المقدوني (سيفيك): مساميتُه العالية جداً تمتص الرطوبة ليلاً، ثم تتبخر نهاراً مشكّلةً طبقةً عازلةً تبرّد السطح. لا يسخن بسهولة رغم شمس أبوظبي الصيفية الحارقة.",
+    cult:"الماء في العمارة الإسلامية رمزٌ للطهارة والحياة والجنة. توظيفه هنا يجمع الرمزية الروحية والوظيفة الهندسية في آنٍ واحد.",
+    reflect:"حين علمتُ أن الرخام يبرّد نفسه بالرطوبة الليلية، شعرتُ أن هذا المبنى يتنفس. هندسةٌ تتعلم من الطبيعة.",
+    popupLearn:"الرخام المقدوني يمتص الرطوبة ليلاً فيبرد نهاراً — تبريد طبيعي بدون طاقة.",
+    popupReflect:"الأحواض: جمالٌ + انعكاسٌ معماري + تبريدٌ بيئي — ثلاث وظائف في واحدة."
+  },
+  {
+    id:5, lat:24.41290, lng:54.47380,
+    title:"الإضاءة القمرية وفلسفة النور",
+    tag:"نظام إضاءة ديناميكي",
+    imgAlt:"صورة الجامع ليلاً تظهر تدرج الألوان الزرقاء والبيضاء",
+    desc:"نظام الإضاءة الخارجية يتبع منازل القمر الـ28، يتدرج اللون من الأبيض إلى الأزرق حسب مرحلة القمر كل ليلة. الجامع يتجدد بصرياً كل يوم.",
+    arch:"المساجد تتميز بدخول النور القوي، مما يعكس عقيدة المغفرة والرحمة في الإسلام، بخلاف الكنائس التي تميل للظلمة لتعكس فكرة الخطيئة والتوبة.",
+    eng:"نظام إضاءة LED ذكي مبرمجٌ على المنازل القمرية الـ28. يتحكم في درجة اللون والسطوع تلقائياً حسب التقويم القمري. هذا ربطٌ تقنيٌّ حديثٌ بالتراث الإسلامي القديم.",
+    cult:"ربط الجامع بالقمر يجعله متناغماً مع الكون — ذلك الارتباط العميق في الحضارة الإسلامية بالأفلاك والأوقات والتوجه نحو الله.",
+    reflect:"تمنيتُ لو كنتُ في الجامع كل ليلة لألاحظ كيف يتبدل لونه تبعاً للقمر. هذا الجامع حيٌّ يتغير — ليس مجرد مبنىً ثابتاً.",
+    popupLearn:"الإضاءة مبرمجة على المنازل القمرية الـ28 — الجامع يتجدد بصرياً كل ليلة.",
+    popupReflect:"تقنيةٌ حديثةٌ تخدم ارتباطاً قديماً بالكون والتقويم الإسلامي."
+  },
+  {
+    id:6, lat:24.41275, lng:54.47465,
+    title:"الخطوط الإسلامية — النسخ والكوفي والثلث",
+    tag:"فن الخط · هوية بصرية",
+    imgAlt:"صورة لوحة خطية أو زخرفة كتابية في الجامع",
+    desc:"يزخر الجامع بأكثر من 80 لوحة زخرفية تجمع بين ثلاثة أساليب خطية كلاسيكية: خط النسخ، وخط الكوفي، وخط الثلث — كل منها يحمل شخصيةً بصريةً مختلفة.",
+    arch:"خط الكوفي: هندسيٌّ صارم، يعكس الانضباط والنظام. خط الثلث: سيّالٌ وعاطفي، يُستخدم في الآيات القرآنية الكبرى. خط النسخ: واضحٌ وقابلٌ للقراءة، للوحات الأسماء والتعريف.",
+    eng:"الخط الإسلامي ليس مجرد كتابة — بل هو عمارةٌ من نوعٍ آخر. كل حرفٍ له وزنٌ بصري وإيقاعٌ ونسبٌ رياضية دقيقة تُحكمها قواعد النقطة والألف.",
+    cult:"الخط الإسلامي نشأ من تعظيم كلام الله. على عكس الحضارات الأخرى التي وظّفت الجسد والوجه في فنونها، وظّف الإسلام الكلمة — وهذا ما جعل الخط فنّاً لا يتقادم.",
+    reflect:"وقفتُ أمام إحدى اللوحات الخطية طويلاً أدرك أن من كتبها لم يكن مجرد خطاط — بل كان معماريّاً بقلم.",
+    popupLearn:"ثلاثة خطوط في جامع واحد: كوفي هندسي + ثلث عاطفي + نسخ قرائي.",
+    popupReflect:"الخط الإسلامي: رياضياتٌ وروحٌ في آنٍ واحد."
+  },
+  {
+    id:7, lat:24.41285, lng:54.47535,
+    title:"الفن التجريدي — من الواقعي إلى الروحي",
+    tag:"فن إسلامي · فلسفة جمالية",
+    imgAlt:"abstract_floral.jpg",
+    imgAlt2:"abstract_geometric.jpg",
+    desc:"الجامع يضم نوعين من الزخرفة التجريدية: النباتي المشرقي الذي يستعير من الطبيعة، والهندسي المغربي الذي يتجاوزها — كلاهما يخدم غايةً روحية واحدة.",
+    arch:"الزخرفة النباتية: تُصوّر الأزهار والأوراق بأسلوب منمّق — تأثير المشرق الإسلامي (فارسي/تركي). الزخرفة الهندسية: دوائر وأشكال متقاطعة ومتكررة إلى ما لا نهاية — تأثير المغرب الإسلامي.",
+    eng:"الزخرفة الهندسية مبنية على رياضيات دقيقة: كل شكل ينتج عن تقاطع دوائر بنسب محسوبة. لا حاسوب استُخدم — بل أدواتٌ هندسية بسيطة وعقلٌ رياضي صارم. النمط يتوسع إلى اللانهاية دون أن يتكسر.",
+    cult:"كلا النوعين يهدف إلى شيء واحد: تجريد الطبيعة من معناها المادي للتأمل الروحي. الفن هنا لا يُصوّر الواقع — بل يُحرّر العقل منه.",
+    reflect:"وقفتُ بين الزخرفتين أُدرك أن كلتيهما تقولان الشيء ذاته بلغتين مختلفتين — وكلتاهما تنتهيان في نفس المكان: الصمت والتأمل.",
+    popupLearn:"نوعان من التجريد: نباتي مشرقي + هندسي مغربي — غايةٌ روحية واحدة.",
+    popupReflect:"الفن التجريدي الإسلامي لا يُصوّر الواقع — يُحرّر العقل منه."
+  },
+  {
+    id:8, lat:24.41268, lng:54.47500,
+    title:"القاعة الرئيسية والثريات السبع",
+    tag:"فن · تقنية · هوية",
+    imgAlt:"صورة القاعة الرئيسية تظهر الثريا الكبرى والسجادة",
+    desc:"القاعة الرئيسية 5700 م². 7 ثريات: أكبرها 12 طناً في القاعة الرئيسية، والباقيات 1.4 طن في القاعات الجانبية. في الجامع كله نحو 40 مليون قطعة كريستال.",
+    arch:"الثريات مستوحاة من أشجار النخيل مقلوبةً. الألوان أسفل كل ثريا تعكس مراحل نضوج ثمار النخيل: الخلال والبسر وغيرها. توظيفٌ إبداعيٌّ للهوية الخليجية في سياقٍ عالمي.",
+    eng:"صُنعت في ألمانيا من الفولاذ وزجاج المورانو الإيطالي عالي النقاء، مطعّمةٌ بالذهب وكريستال سواروفسكي. ثريةٌ خفيةٌ خلف حائط القبلة في مكانٍ لا يصله الزوار عادةً.",
+    cult:"تلتقي هنا هوية الخليج (النخيل)، والصناعة الأوروبية (ألمانيا)، والزجاج الإيطالي (مورانو)، والكريستال النمساوي (سواروفسكي) — في مشهدٍ يجسّد انفتاح الحضارة الإسلامية.",
+    reflect:"حين أخبرني المرشد أن الثريا مستوحاة من النخلة المقلوبة، نظرتُ للأعلى من جديد ورأيتُ ما لم أره من قبل.",
+    popupLearn:"الثريا الكبرى: 12 طن، زجاج مورانو إيطالي + كريستال سواروفسكي + ذهب.",
+    popupReflect:"40 مليون قطعة كريستال في الجامع كله — الإتقان هنا ليس مبالغةً بل فلسفة."
+  },
+  {
+    id:9, lat:24.41250, lng:54.47530,
+    title:"السجادة الكبرى والمحراب وحائط القبلة",
+    tag:"حرفة يدوية · رمزية",
+    imgAlt:"صورة السجادة والمحراب تظهر التصميم المتطابق",
+    desc:"أكبر سجادة في العالم: 5700 م² و35 طناً. صُنعت في إيران وحاكها 1200 حائك. قطعة واحدة الآن (كانت 9 قطع وُصلت ببعضها).",
+    arch:"تصميم كل قطاع من السجادة يعكس بدقة شكل الثريا التي تعلوه مباشرةً — حوارٌ بصريٌّ مقصودٌ بين الأرض والسقف. المحراب مُصمَّمٌ بورق الذهب وفسيفساء الزجاج والرخام الإيطالي، مستوحىً من أنهار العسل واللبن في الجنة.",
+    eng:"رخام الحائط إيطالي يسمى 'أكوابيانكا'. المنبر مصنوع من خشب الجوز ومطعّم بالذهب الأبيض. حائط القبلة مزيّن بزهور خماسية تحتوي أسماء الله الحسنى بالذهب.",
+    cult:"الزهرة الخالية في أعلى حائط القبلة تُركت رمزاً للأسماء الإلهية المطلقة التي لا يعلمها إلا الله — لمسةٌ روحيةٌ عميقةٌ لا يلاحظها كثيرون.",
+    reflect:"أدركتُ أن الترابط بين السجادة والثريا يكشف عن مستوى التخطيط الإبداعي الاستثنائي: كل عنصر مصمّمٌ ليتحدث مع ما فوقه وما تحته في وحدةٍ جمالية متكاملة.",
+    popupLearn:"كل قطاع من السجادة يعكس تصميم الثريا التي تعلوه — ترابطٌ بصريٌّ مقصود.",
+    popupReflect:"الزهرة الخالية في حائط القبلة: تفصيلٌ صغيرٌ يحمل معنىً لاهوتياً عميقاً."
+  },
+  {
+    id:10, lat:24.41300, lng:54.47520,
+    title:"حيلةٌ هندسية في الأعمدة — الزخرفة كحلٍّ لا كزينة",
+    tag:"هندسة معمارية · ذكاء تصميمي",
+    imgAlt:"صورة قريبة من عمود تظهر الزخرفة الرأسية المستمرة",
+    desc:"الرخام مادةٌ صلبة لا تلتف حول الاسطوانة — لذلك كساء أي عمود دائري بالرخام يعني حتماً وجود خط وصل رأسي يمكن أن يُفسد نقاء الشكل.",
+    arch:"في قاعة الصلاة الرئيسية لا يوجد أي قطع طولي ظاهر على الأعمدة. السبب: صُمِّمت الزخرفة الرأسية بحيث تمرّ عبر خط الوصل تحديداً — فتحوّل من عيبٍ بصري محتمل إلى عنصر جمالي يوجّه العين من الأسفل إلى الأعلى.",
+    eng:"هذا المبدأ يُسمى في الهندسة المعمارية 'توظيف القيد التقني في خدمة التصميم'. الزخرفة لم تُغطِّ المشكلة — بل جعلتها جزءاً لا يتجزأ من الجمال.   كل عمود يطبّق هذا المبدأ بدقة.",
+    cult:"هذا النهج يعكس فلسفة الفن الإسلامي العميقة: لا شيء عشوائي — كل قيدٍ هو فرصةٌ إبداعية، وكل مشكلةٍ تقنية هي دعوةٌ للابتكار الجمالي.",
+    reflect:"حين عرفتُ هذه الحيلة وقفتُ أمام العمود من جديد — ورأيتُ الخط الذي لم أكن أراه من قبل. الجمال الحقيقي يحتاج معرفةً لترى ما خلفه.",
+    popupLearn:"الزخرفة الرأسية نفسها هي خط الوصل — تحويل القيد الهندسي إلى تصميم.",
+    popupReflect:" أعمدة بلا قطع طولي ظاهر — ذكاءٌ هندسي مخفي في كل عمود."
+  }
+];
+
+/* ── Hotspot data ─────────────────────────────────────────────── */
+const hotspots = [
+  { r:"49%", t:"40%", title:"القباب الـ96",
+    desc:"خارجها مغولي (كتاج محل)، داخلها مغربي أندلسي — كل قبة قصتان متداخلتان.",
+    note:"تأملتُ كيف أن السطح الواحد يحكي حكايتين بحسب موقع المشاهد." },
+  { r:"50%", t:"70%", title:"فسيفساء الصحن",
+    desc:"20 مليون قطعة صغيرة تشتّت الضوء بدلاً من تركيزه — هندسةٌ بصريةٌ تحمي العين.",
+    note:"الجمال العلمي في أبهى صوره — كل قطعة في مكانها لسببٍ فيزيائي مدروس." },
+  { r:"68%", t:"28%", title:"المئذنة المركّبة",
+    desc:"ثلاثة طرازات في 107م: أندلسي + عثماني + مملوكي — تاريخٌ معماريٌّ عمودي.",
+    note:"وقفتُ أحدّق طويلاً أحاول تمييز الحد الفاصل بين كل حضارة وأخرى." },
+  { r:"8%", t:"70%", title:"فواصل التمدد الحراري",
+    desc:"فراغات مقصودة بين قطع الرخام الداخلية للسماح بالتمدد الحراري ومنع التكسر.",
+    note:"قرارٌ هندسيٌّ تقني يُكسب الجمال ديمومةً — الذكاء الخفي في التصميم." }
+];
+
+/* ════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════ */
+
+/* Loader */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),800));
+
+/* Progress bar */
+window.addEventListener('scroll',()=>{
+  const el=document.getElementById('progress-bar');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight));
+  el.style.transform=`scaleX(${pct})`;
+  document.getElementById('nav').classList.toggle('on',window.scrollY>70);
+});
+
+/* Intersection Observer */
+const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('vis')),{threshold:.1});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+/* ── Build Timeline ───────────────────────────── */
+const tl=document.getElementById('tl');
+tripStops.forEach((s,i)=>{
+  const card=document.createElement('div');
+  const isDual = s.id === 7;
+  card.className = isDual ? 'sc sc-dual fi' : 'sc fi';
+  card.style.transitionDelay=(i*0.05)+'s';
+
+  const imgBlock = isDual ? `
+    <div class="sc-img" style="background-size:cover;background-position:center;background-image:url('${s.imgAlt}')">
+      <div class="sc-img-ph">الزخرفة النباتية</div>
+      <div class="sc-num" style="font-size:.6rem;width:42px;border-radius:20px">نباتي</div>
+    </div>
+    <div class="sc-img" id="sc7-img2" style="background-size:cover;background-position:center;background-image:url('${s.imgAlt2}')">
+      <div class="sc-img-ph">الزخرفة الهندسية</div>
+      <div class="sc-num" style="font-size:.6rem;width:42px;border-radius:20px">هندسي</div>
+    </div>
+  ` : `
+    <div class="sc-img" style="background-image:url('')">
+      <!--
+        IMAGE SLOT #${3+i} — ${s.imgAlt}
+        Set background-image on this .sc-img div
+      -->
+      <div class="sc-img-ph">${s.imgAlt}</div>
+      <div class="sc-num">${s.id}</div>
+    </div>
+  `;
+
+  card.innerHTML=`
+    ${imgBlock}
+    <div class="sc-body">
+      <span class="sc-tag">${s.tag}</span>
+      <h3 class="sc-title">${s.title}</h3>
+      <p class="sc-desc">${s.desc}</p>
+      <div class="sc-block">
+        <div class="sc-block-lbl arch">◆ التحليل المعماري والفني</div>
+        <p>${s.arch}</p>
+      </div>
+      <div class="sc-block">
+        <div class="sc-block-lbl eng">⚙ البُعد الهندسي والتقني</div>
+        <p>${s.eng}</p>
+      </div>
+      <div class="sc-block">
+        <div class="sc-block-lbl cult">🌍 البُعد الثقافي والحضاري</div>
+        <p>${s.cult}</p>
+      </div>
+      <div class="sc-ref">${s.reflect}</div>
+    </div>`;
+  tl.appendChild(card);
+  obs.observe(card);
+});
+
+/* ── Apply map photo ─────────────────────────── */
+if (IMAGES.mapPhoto) {
+  document.getElementById('map-photo-img').style.backgroundImage = `url('${IMAGES.mapPhoto}')`;
+}
+
+/* ── Map pins data ───────────────────────────────────────────────
+   right / top = position as % from right/top of the image
+   Adjust these percentages to match where each spot is on YOUR map photo.
+   ─────────────────────────────────────────────────────────────── */
+const mapPins = [
+  { n:1, right:'48.4%', top:'66.9%', title:'الصحن الخارجي والفسيفساء', desc:'17,400 م² من الفسيفساء — 20 مليون قطعة رخام صغيرة تمنع الإبهار الضوئي.', learn:'كل قطعة صغيرة تعكس الضوء بزاوية مختلفة — diffuse reflection هندسي مقصود.' },
+  { n:2, right:'62.4%', top:'77.2%', title:'المآذن الأربع', desc:'ارتفاع 107م — ثلاثة طرازات إسلامية في مئذنة واحدة: أندلسي + عثماني + مملوكي.', learn:'المئذنة الواحدة تحكي تاريخ الفن الإسلامي من الغرب إلى الشرق.' },
+  { n:3, right:'48.4%', top:'31.1%', title:'القاعة الرئيسية والثريا', desc:'5700 م² — ثريا 12 طن من زجاج مورانو وكريستال سواروفسكي، مستوحاة من النخلة المقلوبة.', learn:'40 مليون قطعة كريستال في الجامع كله.' },
+  { n:4, right:'48.3%', top:'20.7%', title:'السجادة والمحراب', desc:'أكبر سجادة في العالم — 5700 م² و35 طناً، تصميم كل قطاع يعكس الثريا فوقه.', learn:'ترابطٌ بصري مقصود بين الأرض والسقف.' },
+  { n:5, right:'41.2%', top:'81.9%', title:'الأعمدة وبييترا دورا', desc:'1096 عموداً مطعّماً يدوياً بتقنية إيطالية من القرن 16 أحياها الشيخ زايد.', learn:'تقنية كادت تندثر — أُنقذت في أكبر جوامع العالم.' },
+  { n:6, right:'31.0%', top:'68.3%', title:'الأحواض المائية', desc:'10 أحواض تعكس الأعمدة وتبرّد الرخام المحيط — جمالٌ وهندسةٌ بيئية معاً.', learn:'الرخام المقدوني يمتص الرطوبة ليلاً فيبرد نهاراً.' },
+  { n:7, right:'27.0%', top:'54.2%', title:'الإضاءة القمرية', desc:'نظام LED مبرمج على منازل القمر الـ28 — الجامع يتجدد بصرياً كل ليلة.', learn:'ربطٌ تقني حديث بالتراث الإسلامي القديم.' },
+  { n:8, right:'35.3%', top:'54.6%', title:'الأعمدة — الزخرفة كخط وصل', desc:'لا قطع طولي ظاهر على الأعمدة — الزخرفة الرأسية نفسها هي خط الوصل بين قطعتي الرخام.', learn:'تحويل القيد الهندسي إلى تصميم — مبدأٌ يطبّقه كل عمود من الـ1096.' },
+  { n:9, right:'35.5%', top:'38.3%', title:'الخطوط الإسلامية', desc:'أكثر من 80 لوحة زخرفية بثلاثة خطوط: الكوفي الهندسي، الثلث العاطفي، النسخ الواضح.', learn:'الخط الإسلامي: رياضياتٌ وروحٌ — وُلد من تعظيم كلام الله.' },
+];
+
+/* Build pins */
+const mapImg = document.getElementById('map-photo-img');
+const popup  = document.getElementById('map-popup');
+let activePin = null;
+
+mapPins.forEach(p => {
+  const pin = document.createElement('div');
+  pin.className = 'map-pin';
+  pin.textContent = p.n;
+  pin.style.right = p.right;
+  pin.style.top   = p.top;
+
+  pin.addEventListener('click', e => {
+    e.stopPropagation();
+    if (activePin === p.n && popup.classList.contains('on')) {
+      popup.classList.remove('on'); activePin = null; return;
+    }
+    document.getElementById('map-popup-num').textContent   = p.n;
+    document.getElementById('map-popup-title').textContent = p.title;
+    document.getElementById('map-popup-desc').textContent  = p.desc;
+    document.getElementById('map-popup-learn').textContent = '💡 ' + p.learn;
+    popup.classList.add('on');
+    activePin = p.n;
+  });
+  mapImg.appendChild(pin);
+});
+
+document.getElementById('map-popup-close').onclick = () => { popup.classList.remove('on'); activePin = null; };
+document.addEventListener('click', e => {
+  if (!popup.contains(e.target)) { popup.classList.remove('on'); activePin = null; }
+});
+
+/* ── Slider Comparison ───────────────────────── */
+const cmpWrap=document.getElementById('cmp');
+const cmpAfter=document.getElementById('cmp-after');
+const cmpDiv=document.getElementById('cmp-div');
+let dragging=false;
+
+function setSlider(x){
+  const rect=cmpWrap.getBoundingClientRect();
+  let pct=((x-rect.left)/rect.width)*100;
+  pct=Math.max(2,Math.min(98,pct));
+  // BEFORE is on the right (RTL), AFTER is on the left
+  cmpAfter.style.clipPath=`inset(0 ${100-pct}% 0 0)`;
+  cmpDiv.style.left=pct+'%';
+}
+// Set initial position (50%)
+setSlider(cmpWrap.getBoundingClientRect().left + cmpWrap.offsetWidth/2);
+
+cmpWrap.addEventListener('mousedown',e=>{dragging=true;setSlider(e.clientX)});
+document.addEventListener('mousemove',e=>{if(dragging)setSlider(e.clientX)});
+document.addEventListener('mouseup',()=>dragging=false);
+cmpWrap.addEventListener('touchstart',e=>{dragging=true;setSlider(e.touches[0].clientX)},{passive:true});
+document.addEventListener('touchmove',e=>{if(dragging)setSlider(e.touches[0].clientX)},{passive:true});
+document.addEventListener('touchend',()=>dragging=false);
+
+// Recalculate on resize
+window.addEventListener('resize',()=>setSlider(cmpWrap.getBoundingClientRect().left+cmpWrap.offsetWidth/2));
+
+/* ── Hotspot ─────────────────────────────────── */
+const hsImg=document.getElementById('hs-img');
+let activeHs=null;
+hotspots.forEach((h,i)=>{
+  const dot=document.createElement('div');
+  dot.className='hs-dot';
+  dot.style.right=h.r; dot.style.top=h.t;
+  dot.innerHTML='<div class="hs-dot-c"></div>';
+
+  const tip=document.createElement('div');
+  tip.className='hs-tip';
+  tip.innerHTML=`<button class="hs-close">✕</button><div class="hs-tip-title">${h.title}</div><div class="hs-tip-desc">${h.desc}</div><div class="hs-tip-note">💭 ${h.note}</div>`;
+
+  // Smart positioning
+  const rv=parseFloat(h.r), tv=parseFloat(h.t);
+  tip.style.right = rv>55 ? 'auto' : (rv+3)+'%';
+  tip.style.left  = rv>55 ? (100-rv+3)+'%' : 'auto';
+  tip.style.top   = tv>55 ? 'auto' : (tv+6)+'%';
+  tip.style.bottom= tv>55 ? (100-tv+6)+'%' : 'auto';
+
+  tip.querySelector('.hs-close').onclick=e=>{e.stopPropagation();tip.classList.remove('on');activeHs=null};
+  dot.onclick=e=>{
+    e.stopPropagation();
+    if(activeHs&&activeHs!==tip)activeHs.classList.remove('on');
+    tip.classList.toggle('on');
+    activeHs=tip.classList.contains('on')?tip:null;
+  };
+  hsImg.appendChild(dot);
+  hsImg.appendChild(tip);
+});
+document.addEventListener('click',()=>{
+  document.querySelectorAll('.hs-tip.on').forEach(t=>t.classList.remove('on'));
+  activeHs=null;
+});
+
+/* ── Masonry Gallery — batched loading ──────── */
+const galleryImages = IMAGES.gallery || [];
+const BATCH = 20; // images loaded per click
+let loadedCount = 0;
+
+const masonryGrid   = document.getElementById('masonry-grid');
+const loadMoreBtn   = document.getElementById('gallery-load-more');
+const galleryCounter = document.getElementById('gallery-counter');
+const galleryFooter  = document.getElementById('gallery-footer');
+
+let lbIndex = 0;
+const lbImg = document.getElementById('lb-img');
+const lb    = document.getElementById('lightbox');
+
+function openLightbox(idx) {
+  lbIndex = idx;
+  lbImg.src = galleryImages[lbIndex];
+  lb.classList.add('open');
+}
+function closeLightbox() {
+  lb.classList.remove('open');
+  lbImg.src = '';
+}
+
+function updateCounter() {
+  const shown = Math.min(loadedCount, galleryImages.length);
+  const total = galleryImages.length;
+  galleryCounter.textContent = `عرض ${shown} من ${total} صورة`;
+}
+
+function loadBatch() {
+  const end = Math.min(loadedCount + BATCH, galleryImages.length);
+  for (let i = loadedCount; i < end; i++) {
+    const src  = galleryImages[i];
+    const item = document.createElement('div');
+    item.className = 'masonry-item';
+    const img = document.createElement('img');
+    img.src          = src;
+    img.alt          = '';
+    img.loading      = 'lazy'; // browser only fetches when near viewport
+    img.onerror      = () => { item.style.display = 'none'; };
+    item.appendChild(img);
+    item.addEventListener('click', () => openLightbox(i));
+    masonryGrid.appendChild(item);
+  }
+  loadedCount = end;
+  updateCounter();
+
+  // Hide button if all loaded
+  if (loadedCount >= galleryImages.length) {
+    loadMoreBtn.textContent = 'تم عرض جميع الصور ✓';
+    loadMoreBtn.disabled = true;
+  }
+}
+
+// Initial load
+if (galleryImages.length === 0) {
+  galleryFooter.style.display = 'none';
+} else {
+  loadBatch();
+  loadMoreBtn.addEventListener('click', loadBatch);
+}
+
+// Lightbox controls
+document.getElementById('lb-close').onclick = closeLightbox;
+document.getElementById('lb-prev').onclick = (e) => {
+  e.stopPropagation();
+  lbIndex = (lbIndex - 1 + galleryImages.length) % galleryImages.length;
+  lbImg.src = galleryImages[lbIndex];
+};
+document.getElementById('lb-next').onclick = (e) => {
+  e.stopPropagation();
+  lbIndex = (lbIndex + 1) % galleryImages.length;
+  lbImg.src = galleryImages[lbIndex];
+};
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'ArrowLeft')  document.getElementById('lb-next').click();
+  if (e.key === 'ArrowRight') document.getElementById('lb-prev').click();
+  if (e.key === 'Escape')     closeLightbox();
+});
+
+</script>
+</body>
+</html>
